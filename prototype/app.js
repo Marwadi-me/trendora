@@ -1622,7 +1622,7 @@
             </div>
             <div class="catalog-card-body">
               <div class="catalog-retailer-label">${esc(item.retailer)}</div>
-              <h3 class="catalog-product-title" title="${esc(item.name)}">${esc(item.brand)} ${esc(item.name.startsWith(item.brand) ? "" : "· " + item.name)}</h3>
+              <h3 class="catalog-product-title" title="${esc(item.name)}">${esc(item.name.startsWith(item.brand) ? item.name : `${item.brand} · ${item.name}`)}</h3>
               <div class="catalog-price-row">
                 ${item.oldPrice > item.price ? `<span class="catalog-price-old">₹${formatINR(item.oldPrice)}</span>` : ""}
                 <span class="catalog-price-now">₹${formatINR(item.price)}</span>
