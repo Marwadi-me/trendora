@@ -27,6 +27,8 @@
   let searchQuery = "";
 
   let activeMegaDeptId = "men";
+  let megaHoverOpenedAt = 0;
+  let megaDeptHoverTimer = null;
   let shopFilters = {
     department: "all",
     category: "",
@@ -258,10 +260,20 @@
 
     rail.querySelectorAll("[data-mega-dept]").forEach((btn) => {
       btn.addEventListener("mouseenter", () => {
-        activeMegaDeptId = btn.dataset.megaDept;
-        renderCategoriesMegaMenu();
+        const nextDept = btn.dataset.megaDept;
+        clearTimeout(megaDeptHoverTimer);
+        megaDeptHoverTimer = setTimeout(() => {
+          if (activeMegaDeptId !== nextDept) {
+            activeMegaDeptId = nextDept;
+            renderCategoriesMegaMenu();
+          }
+        }, 90);
+      });
+      btn.addEventListener("mouseleave", () => {
+        clearTimeout(megaDeptHoverTimer);
       });
       btn.addEventListener("click", () => {
+        clearTimeout(megaDeptHoverTimer);
         openShopDepartment(btn.dataset.megaDept);
       });
     });
@@ -1772,10 +1784,21 @@
     const megaBtn = document.getElementById("categoriesMenuBtn");
     megaBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleMegaMenu();
+      const menu = document.getElementById("categoriesMegaMenu");
+      const isOpen = menu?.style.display === "grid";
+      if (isOpen && Date.now() - megaHoverOpenedAt < 450) {
+        return;
+      }
+      toggleMegaMenu(!isOpen);
     });
     megaWrapper?.addEventListener("mouseenter", () => {
-      if (window.innerWidth > 920) toggleMegaMenu(true);
+      if (window.innerWidth > 920) {
+        const menu = document.getElementById("categoriesMegaMenu");
+        if (menu?.style.display !== "grid") {
+          megaHoverOpenedAt = Date.now();
+          toggleMegaMenu(true);
+        }
+      }
     });
     megaWrapper?.addEventListener("mouseleave", () => {
       if (window.innerWidth > 920) toggleMegaMenu(false);

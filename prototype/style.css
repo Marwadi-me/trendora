@@ -212,7 +212,7 @@ a { color: inherit; }
 /* Search & Quick Edits */
 .nav-center {
   flex: 1;
-  max-width: 540px;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2715,6 +2715,15 @@ a { color: inherit; }
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.catalog-meta-row > span:last-child,
+.catalog-creator-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .catalog-creator-link {
@@ -2764,8 +2773,14 @@ a { color: inherit; }
   }
   .shop-filters-sidebar.mobile-open { display: block; }
   .categories-mega-menu {
+    position: fixed;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 75vh;
+    overflow-y: auto;
     grid-template-columns: 1fr;
-    width: min(560px, calc(100vw - 28px));
   }
   .mega-subcats-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
