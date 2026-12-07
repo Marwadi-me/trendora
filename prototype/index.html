@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRENDORA — Curated Style Sections &amp; Influencer Wardrobes</title>
+  <meta name="description" content="Discover Modern Classy, Old Fashion, Quiet Luxury, Indo-Fusion, and Streetwear looks. Step inside verified influencer wardrobes and shop every piece across top retailers.">
+  <link rel="icon" type="image/png" href="assets/image5.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-editorial-theme">
+
+  <!-- Subtle Editorial Announcement Strip -->
+  <div class="top-editorial-bar" id="topEditorialBar">
+    <div class="top-editorial-inner">
+      <span class="editorial-bar-pill">NEW SEASON</span>
+      <span class="editorial-bar-text">Explore <strong>Modern Classy</strong> &amp; <strong>Old Fashion Heritage</strong> edits — step inside 8 verified influencer closets.</span>
+    </div>
+    <button class="editorial-bar-close" id="closeTopBarBtn" aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <a href="#discover" class="brand-logo" id="brandLogo">
+          <span class="brand-mark-frame">
+            <img src="assets/image5.png" alt="TRENDORA logo" class="brand-logo-mark">
+          </span>
+          <span class="brand-text-col">
+            <span class="brand-name">TREND<span class="brand-accent">ORA</span></span>
+            <span class="brand-tagline">Curated Style &amp; Social Wardrobes</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <div class="search-bar-wrapper">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          </span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search 'blazer', 'tweed', 'Modern Classy', '@aarav.tailored'..." autocomplete="off">
+          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;" aria-label="Clear search">✕</button>
+        </div>
+        <div class="quick-trends-bar" id="quickTrendsBar">
+          <span class="trending-prompt">Edits:</span>
+          <button class="quick-tag-pill" data-style="modern-classy">Modern Classy</button>
+          <button class="quick-tag-pill" data-style="old-fashion">Old Fashion</button>
+          <button class="quick-tag-pill" data-style="old-money">Old Money</button>
+          <button class="quick-tag-pill" data-style="indo-fusion">Indo-Fusion</button>
+          <button class="quick-tag-pill" data-style="minimalist">Minimalist</button>
+          <button class="quick-tag-pill" data-style="streetwear">Streetwear</button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="btn-create-wardrobe" id="openCreateWardrobeBtn" title="Create New Wardrobe">
+          <span class="plus-icon">+</span>
+          <span class="btn-wardrobe-text">New Wardrobe</span>
+        </button>
+
+        <!-- Auth Buttons (Shown when logged out) -->
+        <div class="auth-nav-actions" id="authNavActions" style="display: none;">
+          <a href="login.html" class="btn-nav-signin">Sign In</a>
+          <a href="register.html" class="btn-nav-register">Join Free</a>
+        </div>
+
+        <!-- Logged-In User Dropdown (Shown when logged in) -->
+        <div class="user-menu-wrapper" id="userMenuWrapper">
+          <button class="user-avatar-btn" id="userProfileBtn" type="button" aria-expanded="false">
+            <div class="avatar-circle" id="navUserAvatar">YM</div>
+            <div class="nav-user-meta hide-mobile">
+              <span class="user-display-name" id="navUserName">Yash Malik</span>
+              <span class="user-handle" id="navUserHandle">@yash.malik</span>
+            </div>
+            <span class="caret-icon hide-mobile">▾</span>
+          </button>
+
+          <div class="user-dropdown" id="userDropdown" style="display: none;">
+            <div class="dropdown-header">
+              <strong id="dropdownUserName">Yash Malik</strong>
+              <span id="dropdownUserEmail">yash@trendora.in</span>
+            </div>
+            <button class="dropdown-item" id="menuMyWardrobeBtn">🎒 My Wardrobe</button>
+            <button class="dropdown-item" id="menuCreateWardrobeBtn">✨ Create New Collection</button>
+            <a href="login.html" class="dropdown-item">🔄 Switch Demo / Influencer Account</a>
+            <a href="register.html" class="dropdown-item">➕ Register New Account</a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item danger" id="menuSignOutBtn">🚪 Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Sub-Navigation Tabs & Style Filters -->
+    <div class="sub-nav">
+      <div class="sub-nav-inner">
+        <div class="nav-tabs" role="tablist" id="topNavTabs">
+          <button class="tab-btn active" data-tab="discover" id="tabDiscover">🔥 Discover</button>
+          <button class="tab-btn" data-tab="sections" id="tabSections">🏛️ Style Sections</button>
+          <button class="tab-btn" data-tab="influencers" id="tabInfluencers">✦ Influencer Wardrobes</button>
+          <button class="tab-btn" data-tab="my-wardrobe" id="tabMyWardrobe">
+            🎒 My Wardrobe <span class="tab-counter" id="myWardrobeCount">0</span>
+          </button>
+        </div>
+
+        <div class="filter-chips-container" id="filterChipsContainer">
+          <div class="chips-scroll" id="chipsScroll">
+            <button class="chip-btn active" data-filter="all">All Styles</button>
+            <button class="chip-btn" data-filter="modern-classy">🥂 Modern Classy</button>
+            <button class="chip-btn" data-filter="old-fashion">🕰️ Old Fashion</button>
+            <button class="chip-btn" data-filter="old-money">☕ Old Money</button>
+            <button class="chip-btn" data-filter="indo-fusion">🪷 Indo-Fusion</button>
+            <button class="chip-btn" data-filter="minimalist">◻️ Minimalist</button>
+            <button class="chip-btn" data-filter="streetwear">🛹 Streetwear</button>
+            <button class="chip-btn" data-filter="baggy-denim">👖 Baggy Denim</button>
+            <button class="chip-btn" data-filter="y2k">💿 Y2K</button>
+            <button class="chip-btn" data-filter="party-night">🌃 Night Out</button>
+            <span class="chip-divider">|</span>
+            <button class="chip-btn filter-retailer-chip" data-retailer="ajio">AJIO</button>
+            <button class="chip-btn filter-retailer-chip" data-retailer="myntra">Myntra</button>
+            <button class="chip-btn filter-retailer-chip" data-retailer="zara">Zara</button>
+            <button class="chip-btn filter-retailer-chip" data-retailer="hm">H&amp;M</button>
+            <button class="chip-btn filter-retailer-chip" data-retailer="bonkers">Bonkers Corner</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ===================================================
+         PANE 1: DISCOVER FEED
+         =================================================== -->
+    <section class="tab-pane active" id="paneDiscover">
+
+      <!-- Luxury Editorial Hero -->
+      <div class="hero-strip">
+        <div class="hero-text-col">
+          <div class="hero-pill">✦ Curated Social Fashion Archive</div>
+          <h1 class="hero-title">Discover the Aesthetic. <em>Step Inside Their Wardrobe.</em></h1>
+          <p class="hero-subtitle">From <strong>Modern Classy</strong> tailoring and <strong>Old Fashion</strong> heritage pieces to <strong>Streetwear</strong> &amp; <strong>Indo-Fusion</strong> — inspect every piece influencers actually bought and shop directly across verified retailers.</p>
+          <div class="hero-actions">
+            <button class="hero-cta-btn" id="heroExploreBtn">Explore Looks ↓</button>
+            <button class="hero-secondary-btn" id="heroInfluencersBtn">Browse Influencer Wardrobes →</button>
+            <button class="hero-ghost-btn" id="heroSectionsBtn">View Style Sections</button>
+          </div>
+        </div>
+
+        <div class="hero-showcase-col">
+          <div class="hero-mini-card" onclick="openInfluencerWardrobe('inf-aarav')">
+            <img src="assets/look-modern-classy-1.jpg" alt="Modern Classy Edit">
+            <div class="hero-mini-label">
+              <span>Modern Classy</span>
+              <strong>@aarav.tailored</strong>
+            </div>
+          </div>
+          <div class="hero-mini-card" onclick="openInfluencerWardrobe('inf-vikram')">
+            <img src="assets/look-old-fashion-1.jpg" alt="Old Fashion Edit">
+            <div class="hero-mini-label">
+              <span>Old Fashion</span>
+              <strong>@vikram.heritage</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browse By Style Section Strip -->
+      <div class="discover-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Curated Style Sections</h2>
+            <p class="section-sub">Select an aesthetic edit to filter looks or explore full themed collections.</p>
+          </div>
+          <button class="link-action-btn" onclick="switchTab('sections')">All Style Sections →</button>
+        </div>
+
+        <div class="style-cards-strip" id="styleCardsStrip">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Featured Influencer Closets Carousel/Row -->
+      <div class="discover-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Influencer Wardrobes</h2>
+            <p class="section-sub">Click any creator to inspect everything they have bought and own in their wardrobe.</p>
+          </div>
+          <button class="link-action-btn" onclick="switchTab('influencers')">View All 8 Influencers →</button>
+        </div>
+
+        <div class="influencer-strip-grid" id="featuredInfluencersGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Shoppable Looks Grid -->
+      <div class="discover-block" id="looksGridSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="looksSectionTitle">All Curated Looks</h2>
+            <p class="section-sub" id="looksSectionSub">Tap any hotspot pin on an outfit or click a creator handle to view their full wardrobe.</p>
+          </div>
+          <div class="section-controls">
+            <span class="results-badge" id="resultsCount">11 Looks</span>
+          </div>
+        </div>
+
+        <div class="looks-grid" id="looksGrid">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANE 2: STYLE SECTIONS DIRECTORY
+         =================================================== -->
+    <section class="tab-pane" id="paneSections" style="display: none;">
+      <div class="page-banner-header">
+        <span class="hero-pill">Editorial Directory</span>
+        <h1 class="page-display-title">Shop by Style &amp; Era</h1>
+        <p class="page-display-sub">Curated fashion universes — from sharp <strong>Modern Classy</strong> tailoring and nostalgic <strong>Old Fashion</strong> heritage to <strong>Indo-Fusion</strong> and <strong>Streetwear</strong>.</p>
+      </div>
+
+      <div id="styleSectionsDirectory">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANE 3: INFLUENCER WARDROBES DIRECTORY
+         =================================================== -->
+    <section class="tab-pane" id="paneInfluencers" style="display: none;">
+      <div class="page-banner-header">
+        <div class="page-banner-flex">
+          <div>
+            <span class="hero-pill">Verified Creator Closets</span>
+            <h1 class="page-display-title">Influencer Wardrobes</h1>
+            <p class="page-display-sub">Click any influencer below to inspect every piece they bought, fit notes, prices, and direct store links.</p>
+          </div>
+          <button class="btn-primary-sm" id="btnCreateNewWardrobe2">+ Create Your Wardrobe</button>
+        </div>
+
+        <div class="influencer-filter-bar" id="influencerFilterBar">
+          <button class="inf-filter-pill active" data-inf-filter="all">All Creators</button>
+          <button class="inf-filter-pill" data-inf-filter="modern-classy">Modern Classy</button>
+          <button class="inf-filter-pill" data-inf-filter="old-fashion">Old Fashion</button>
+          <button class="inf-filter-pill" data-inf-filter="old-money">Old Money</button>
+          <button class="inf-filter-pill" data-inf-filter="indo-fusion">Indo-Fusion</button>
+          <button class="inf-filter-pill" data-inf-filter="minimalist">Minimalist</button>
+          <button class="inf-filter-pill" data-inf-filter="streetwear">Streetwear</button>
+        </div>
+      </div>
+
+      <div class="influencers-directory-grid" id="influencersDirectoryGrid">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANE 4: INFLUENCER WARDROBE DETAIL VIEW
+         =================================================== -->
+    <section class="tab-pane" id="paneInfluencerDetail" style="display: none;">
+      <div class="detail-breadcrumb">
+        <button class="btn-back-breadcrumb" id="backFromInfluencerBtn">← Back to Influencer Wardrobes</button>
+      </div>
+
+      <div id="influencerDetailContent">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANE 5: MY WARDROBE & ACCOUNT HUB
+         =================================================== -->
+    <section class="tab-pane" id="paneMyWardrobe" style="display: none;">
+      <div id="myWardrobeGuestBanner" class="guest-wardrobe-banner" style="display: none;">
+        <div>
+          <h3>Sign in to sync your personal wardrobe</h3>
+          <p>You're currently browsing as a guest. Sign in or create a free account to persist saved items, custom collections, and followed influencers.</p>
+        </div>
+        <div class="guest-banner-actions">
+          <a href="login.html" class="btn-secondary-sm" style="text-decoration: none;">Sign In</a>
+          <a href="register.html" class="btn-primary-sm" style="text-decoration: none;">Create Account</a>
+        </div>
+      </div>
+
+      <div class="my-wardrobe-header">
+        <div class="profile-card">
+          <div class="profile-avatar" id="myProfileAvatar">YM</div>
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h2 class="profile-name" id="myProfileName">Yash Malik</h2>
+              <span class="badge-role" id="myProfileRole">Member · Delhi NCR</span>
+              <span class="badge-privacy" id="wardrobePrivacyBadge">🌐 Public</span>
+            </div>
+            <p class="profile-bio" id="myProfileBio">Curating modern classy tailoring, clean denim rotations, and everyday campus essentials.</p>
+            <div class="profile-metrics">
+              <span><strong><span id="mySavedCount">0</span></strong> Saved Pieces</span>
+              <span><strong><span id="myCollectionsCount">0</span></strong> Collections</span>
+              <span><strong><span id="myFollowingCount">0</span></strong> Following</span>
+              <span><strong>₹<span id="myWardrobeValue">0</span></strong> Wardrobe Value</span>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-secondary-sm" id="togglePrivacyBtn">🔒 Privacy</button>
+            <button class="btn-primary-sm" id="shareWardrobeBtn">🔗 Share</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="my-wardrobe-content">
+        <div class="wardrobe-tabs">
+          <button class="sub-tab-btn active" data-subtab="saved" id="subtabSavedItems">Saved Pieces (<span id="savedItemsBadge">0</span>)</button>
+          <button class="sub-tab-btn" data-subtab="collections" id="subtabCollections">My Collections (<span id="collectionsBadge">0</span>)</button>
+          <button class="sub-tab-btn" data-subtab="following" id="subtabFollowing">Followed Influencers (<span id="followingBadge">0</span>)</button>
+          <button class="sub-tab-btn" data-subtab="creator-studio" id="subtabCreatorStudio" style="display: none;">✦ Creator Studio (<span id="creatorStudioCount">0</span>)</button>
+        </div>
+
+        <div class="saved-items-grid" id="savedItemsGrid"></div>
+        <div class="wardrobes-grid" id="myCollectionsGrid" style="display: none;"></div>
+        <div class="influencers-directory-grid" id="myFollowingGrid" style="display: none;"></div>
+        <div class="creator-studio-panel" id="creatorStudioPanel" style="display: none;">
+          <div class="creator-studio-card">
+            <div class="creator-studio-header">
+              <div>
+                <span class="hero-pill">Influencer Authorization Active</span>
+                <h3>Add Piece You Bought to Your Public Wardrobe</h3>
+                <p>Items published here appear immediately in your Influencer Wardrobe for followers to explore and shop.</p>
+              </div>
+            </div>
+            <form id="creatorAddItemForm" class="creator-form-grid">
+              <div class="form-group">
+                <label for="csItemName">Item Name</label>
+                <input type="text" id="csItemName" placeholder="e.g. Tailored Camel Cashmere Overcoat" required>
+              </div>
+              <div class="form-group">
+                <label for="csBrand">Brand</label>
+                <input type="text" id="csBrand" placeholder="e.g. Massimo Dutti" required>
+              </div>
+              <div class="form-group">
+                <label for="csCategory">Category</label>
+                <select id="csCategory">
+                  <option value="Outerwear">Outerwear</option>
+                  <option value="Top">Top</option>
+                  <option value="Bottom">Bottom</option>
+                  <option value="Footwear">Footwear</option>
+                  <option value="Bag">Bag</option>
+                  <option value="Accessories">Accessories</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="csRetailer">Retailer</label>
+                <select id="csRetailer">
+                  <option value="AJIO">AJIO</option>
+                  <option value="Myntra">Myntra</option>
+                  <option value="Zara">Zara</option>
+                  <option value="H&M">H&amp;M</option>
+                  <option value="Tata CLiQ Luxury">Tata CLiQ Luxury</option>
+                  <option value="Bonkers Corner">Bonkers Corner</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="csPrice">Price Paid (₹)</label>
+                <input type="number" id="csPrice" min="99" placeholder="e.g. 5990" required>
+              </div>
+              <div class="form-group">
+                <label for="csSizeNote">Size &amp; Fit Note</label>
+                <input type="text" id="csSizeNote" placeholder="e.g. Size M · Tailored Fit">
+              </div>
+              <div class="form-group creator-form-span2">
+                <label for="csCreatorNote">Personal Note for Followers</label>
+                <input type="text" id="csCreatorNote" placeholder="e.g. Wore this at Horniman Circle — holds structure all day.">
+              </div>
+              <div class="creator-form-span2">
+                <button type="submit" class="btn-primary-sm">Publish Item to My Influencer Wardrobe →</button>
+              </div>
+            </form>
+          </div>
+          <h4 class="creator-published-title">Your Published Wardrobe Pieces</h4>
+          <div class="saved-items-grid" id="creatorPublishedGrid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Professional Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand-row">
+          <span class="brand-mark-frame small">
+            <img src="assets/image5.png" alt="TRENDORA logo" class="brand-logo-mark">
+          </span>
+          <span class="brand-name">TREND<span class="brand-accent">ORA</span></span>
+        </div>
+        <p class="footer-desc">Social fashion discovery &amp; curated digital wardrobes. Explore verified influencer closets across Modern Classy, Old Fashion, Quiet Luxury, Indo-Fusion, and Streetwear.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Style Sections</h4>
+        <a href="#modern-classy" onclick="jumpToStyleSection('modern-classy'); return false;">Modern Classy</a>
+        <a href="#old-fashion" onclick="jumpToStyleSection('old-fashion'); return false;">Old Fashion &amp; Heritage</a>
+        <a href="#old-money" onclick="jumpToStyleSection('old-money'); return false;">Old Money</a>
+        <a href="#indo-fusion" onclick="jumpToStyleSection('indo-fusion'); return false;">Indo-Fusion</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Platform</h4>
+        <a href="#influencers" onclick="switchTab('influencers'); return false;">Influencer Wardrobes</a>
+        <a href="#sections" onclick="switchTab('sections'); return false;">Style Directory</a>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Partner Retailers</h4>
+        <span>Myntra · AJIO</span>
+        <span>Zara · H&amp;M</span>
+        <span>Tata CLiQ Luxury</span>
+        <span>Bonkers Corner</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TRENDORA. Zero-Inventory Social Fashion Discovery.</span>
+      <span>Direct Official Store Checkout · ₹0 Markup</span>
+    </div>
+  </footer>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav">
+    <button class="mobile-nav-item active" data-tab="discover">
+      <span class="nav-icon">🔥</span>
+      <span class="nav-label">Discover</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="sections">
+      <span class="nav-icon">🏛️</span>
+      <span class="nav-label">Styles</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="influencers">
+      <span class="nav-icon">✦</span>
+      <span class="nav-label">Closets</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="my-wardrobe">
+      <span class="nav-icon">🎒</span>
+      <span class="nav-label">Wardrobe</span>
+    </button>
+  </nav>
+
+  <!-- SHOP THE LOOK MODAL -->
+  <div class="modal-overlay" id="shopModalOverlay" style="display: none;">
+    <div class="shop-modal" id="shopModal">
+      <button class="modal-close-btn" id="closeShopModalBtn" aria-label="Close modal">&times;</button>
+
+      <div class="shop-modal-body">
+        <div class="modal-look-preview">
+          <img id="modalLookImg" src="" alt="Look photo" class="modal-img">
+          <div class="modal-creator-tag">
+            <button type="button" class="modal-creator-link" id="modalCreatorHandleBtn">@creator</button>
+            <span class="badge-aesthetic" id="modalAestheticTag">Modern Classy</span>
+          </div>
+          <div class="modal-affiliate-disclaimer">
+            ⚡ <strong>TRENDORA Smart Link:</strong> Verified products. Checkout directly on the retailer's official store.
+          </div>
+        </div>
+
+        <div class="modal-items-content">
+          <div class="modal-header-meta">
+            <h3 class="modal-look-title" id="modalLookTitle">Outfit Breakdown</h3>
+            <p class="modal-look-desc" id="modalLookDesc">Tap any piece to buy directly or save to your wardrobe.</p>
+          </div>
+
+          <div class="modal-items-list" id="modalItemsList"></div>
+
+          <div class="modal-footer-cta">
+            <button class="btn-copy-full-look" id="modalCopyLookBtn">
+              <span>🎒 Save Entire Outfit to My Wardrobe</span>
+            </button>
+            <button class="btn-open-creator-closet" id="modalViewCreatorClosetBtn">
+              <span>View Influencer's Full Wardrobe →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RETAILER OUTBOUND INTERSTITIAL -->
+  <div class="modal-overlay" id="redirectModalOverlay" style="display: none;">
+    <div class="redirect-modal">
+      <button class="modal-close-btn" id="closeRedirectModalBtn" aria-label="Close modal">&times;</button>
+      <div class="redirect-header">
+        <div class="redirect-pulse-icon">🛍️</div>
+        <h3>Taking you to <span id="redirectRetailerName">Retailer</span></h3>
+        <p class="redirect-sub">Direct checkout from the official store with zero platform markup.</p>
+      </div>
+
+      <div class="redirect-product-box">
+        <div class="redirect-item-name" id="redirectItemName">Item Name</div>
+        <div class="redirect-price-row">
+          <span class="redirect-price" id="redirectItemPrice">₹0</span>
+          <span class="redirect-badge">✓ Verified Official Link</span>
+        </div>
+      </div>
+
+      <div class="coupon-banner">
+        <div class="coupon-info">
+          <span class="coupon-label">Exclusive TRENDORA Partner Code</span>
+          <strong class="coupon-code" id="couponCode">TRENDORA15</strong>
+        </div>
+        <button class="btn-copy-coupon" id="copyCouponBtn">Copy 15% OFF</button>
+      </div>
+
+      <div class="redirect-actions">
+        <button class="btn-proceed-retailer" id="proceedRetailerBtn">
+          Continue to <span id="redirectBtnRetailer">Store</span> →
+        </button>
+        <span class="redirect-disclaimer">Verified Partner Dispatch · Secure Checkout</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE WARDROBE MODAL -->
+  <div class="modal-overlay" id="createWardrobeModalOverlay" style="display: none;">
+    <div class="create-wardrobe-modal">
+      <button class="modal-close-btn" id="closeCreateWardrobeBtn" aria-label="Close modal">&times;</button>
+      <h3>Create New Wardrobe</h3>
+      <p class="modal-sub">Organize your saved pieces into a curated aesthetic collection.</p>
+
+      <form id="createWardrobeForm">
+        <div class="form-group">
+          <label for="wardrobeTitleInput">Collection Name</label>
+          <input type="text" id="wardrobeTitleInput" placeholder="e.g. Modern Classy Workwear, Old Fashion Autumn..." required>
+        </div>
+        <div class="form-group">
+          <label for="wardrobeDescInput">Style Description</label>
+          <input type="text" id="wardrobeDescInput" placeholder="e.g. Tailored blazers, wool trousers &amp; minimalist loafers" required>
+        </div>
+        <div class="form-group">
+          <label>Visibility</label>
+          <div class="radio-options">
+            <label class="radio-label">
+              <input type="radio" name="visibility" value="public" checked> Public (Visible to community)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="visibility" value="private"> Private (Only for me)
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit-wardrobe">Publish Collection ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="auth.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "trendora",
+  "version": "1.0.0",
+  "description": "TRENDORA — Full-stack social fashion discovery & influencer wardrobe platform with JWT authentication, RBAC authorization, and SQLite persistence.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "fashion",
+    "wardrobe",
+    "influencer",
+    "express",
+    "sqlite",
+    "jwt"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
