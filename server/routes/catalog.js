@@ -437,11 +437,9 @@ function createCatalogRouter(db, { authenticateOptional, requireAuth, requireRol
       const itemId = `item-${crypto.randomUUID().slice(0, 8)}`;
 
       const cleanCat = String(category || "Outerwear").trim();
-      const validDepts = ["men", "women", "kids", "accessories"];
+      const validDepts = ["men", "women", "kids"];
       const cleanDept = validDepts.includes(String(department || "").toLowerCase())
         ? String(department).toLowerCase()
-        : cleanCat === "Accessories" || cleanCat === "Bag"
-        ? "accessories"
         : "women";
       const cleanCatGroup = String(categoryGroup || cleanCat).trim();
       const cleanProdType = String(productType || cleanCat).trim();

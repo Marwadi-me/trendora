@@ -164,33 +164,6 @@ const DEPARTMENTS = [
         items: ["School & Day Backpacks", "Caps & Bucket Hats"]
       }
     ]
-  },
-  {
-    id: "accessories",
-    label: "Accessories",
-    shortLabel: "Accessories",
-    eyebrow: "FINISHING TOUCHES",
-    subtitle: "Watches, Bags, Sunglasses, Belts & Jewellery",
-    description: "Elevate every outfit with minimalist dress watches, full-grain leather bags, retro eyewear, belts, and statement jewellery.",
-    thumb: "assets/dept-accessories.svg",
-    groups: [
-      {
-        title: "Watches",
-        items: ["Minimalist Dress Watches", "Chronograph & Analog", "Smartwatches"]
-      },
-      {
-        title: "Bags & Wallets",
-        items: ["Leather Folios & Satchels", "Tote & Shoulder Bags", "Crossbody Slings", "Backpacks", "Cardholders & Wallets"]
-      },
-      {
-        title: "Fashion Accessories",
-        items: ["Sunglasses", "Full-Grain Belts", "Caps & Hats", "Ties & Pocket Squares"]
-      },
-      {
-        title: "Jewellery",
-        items: ["Gold Hoops & Studs", "Layered Chains", "Cufflinks & Pins"]
-      }
-    ]
   }
 ];
 
@@ -1643,26 +1616,26 @@ const WARDROBE_ITEM_TAXONOMY = {
   "inf-aarav-2": { department: "men", categoryGroup: "Tops", productType: "Sweaters & Roll-Necks" },
   "inf-aarav-3": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
   "inf-aarav-4": { department: "men", categoryGroup: "Footwear", productType: "Chelsea Boots" },
-  "inf-aarav-5": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Watches", productType: "Minimalist Dress Watches" },
-  "inf-aarav-6": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Bags & Wallets", productType: "Leather Folios & Satchels" },
+  "inf-aarav-5": { department: "men", categoryGroup: "Men's Accessories", productType: "Dress Watches" },
+  "inf-aarav-6": { department: "men", categoryGroup: "Men's Accessories", productType: "Leather Folios & Satchels" },
 
   "inf-meera-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Blazers & Jackets" },
   "inf-meera-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Wide-Leg Trousers" },
   "inf-meera-3": { department: "women", categoryGroup: "Tops & Shirts", productType: "Tees & Baby Tees" },
-  "inf-meera-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Bags & Wallets", productType: "Top-Handle Satchels" },
+  "inf-meera-4": { department: "women", categoryGroup: "Bags & Jewellery", productType: "Top-Handle Satchels" },
   "inf-meera-5": { department: "women", categoryGroup: "Footwear", productType: "Pumps & Heels" },
 
   "inf-vikram-1": { department: "men", categoryGroup: "Tops", productType: "Jackets" },
   "inf-vikram-2": { department: "men", categoryGroup: "Tops", productType: "Sweaters & Roll-Necks" },
   "inf-vikram-3": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
-  "inf-vikram-4": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Bags & Wallets", productType: "Leather Folios & Satchels" },
+  "inf-vikram-4": { department: "men", categoryGroup: "Men's Accessories", productType: "Leather Folios & Satchels" },
   "inf-vikram-5": { department: "men", categoryGroup: "Footwear", productType: "Loafers & Brogues" },
 
   "inf-nandini-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Overcoats & Trenches" },
   "inf-nandini-2": { department: "women", categoryGroup: "Tops & Shirts", productType: "Shirts & Blouses" },
   "inf-nandini-3": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Flared & Baggy Jeans" },
   "inf-nandini-4": { department: "women", categoryGroup: "Footwear", productType: "Penny Loafers" },
-  "inf-nandini-5": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Fashion Accessories", productType: "Sunglasses" },
+  "inf-nandini-5": { department: "women", categoryGroup: "Bags & Jewellery", productType: "Retro Sunglasses" },
 
   "inf-devansh-1": { department: "men", categoryGroup: "Ethnic & Indo-Fusion", productType: "Bandhgala Jackets" },
   "inf-devansh-2": { department: "men", categoryGroup: "Ethnic & Indo-Fusion", productType: "Mandarin Kurtas" },
@@ -1672,7 +1645,7 @@ const WARDROBE_ITEM_TAXONOMY = {
   "inf-ira-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Overcoats & Trenches" },
   "inf-ira-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Wide-Leg Trousers" },
   "inf-ira-3": { department: "women", categoryGroup: "Footwear", productType: "Court & Street Sneakers" },
-  "inf-ira-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Fashion Accessories", productType: "Sunglasses" },
+  "inf-ira-4": { department: "women", categoryGroup: "Bags & Jewellery", productType: "Retro Sunglasses" },
 
   "inf-rohan-1": { department: "men", categoryGroup: "Tops", productType: "Shirts" },
   "inf-rohan-2": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
@@ -1681,7 +1654,7 @@ const WARDROBE_ITEM_TAXONOMY = {
   "inf-kavya-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Tees & Baby Tees" },
   "inf-kavya-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Parachute Cargos" },
   "inf-kavya-3": { department: "women", categoryGroup: "Footwear", productType: "Court & Street Sneakers" },
-  "inf-kavya-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Bags & Wallets", productType: "Crossbody Slings" }
+  "inf-kavya-4": { department: "women", categoryGroup: "Bags & Jewellery", productType: "Crossbody Slings" }
 };
 
 for (const inf of INFLUENCERS) {
@@ -2101,7 +2074,7 @@ const CATALOG_ITEMS = [
   {
     id: "cat-kids-7",
     department: "kids",
-    secondaryDepartment: "accessories",
+    secondaryDepartment: "",
     categoryGroup: "Kids Essentials",
     productType: "School & Day Backpacks",
     name: "H&M Kids Water-Resistant Teal Explorer Backpack",
@@ -2118,118 +2091,6 @@ const CATALOG_ITEMS = [
     color: "Teal",
     sizeNote: "12L · Padded Straps",
     styleSection: "minimalist",
-    thumb: "assets/prod-kids-backpack.svg"
-  },
-
-  // ACCESSORIES — Watches, Bags, Belts, Sunglasses & Jewellery
-  {
-    id: "cat-acc-1",
-    department: "accessories",
-    secondaryDepartment: "men",
-    categoryGroup: "Watches",
-    productType: "Chronograph & Analog",
-    name: "Fossil Neutra Minimalist Black Dial Analog Watch (42mm)",
-    brand: "Fossil",
-    retailer: "Tata CLiQ Luxury",
-    retailerClass: "badge-tatacliq",
-    retailerUrl: "https://www.tatacliq.com",
-    price: 7495,
-    oldPrice: 10995,
-    discountPct: 32,
-    badge: "Verified Authentic",
-    rating: 4.7,
-    ratingCount: 56,
-    color: "Matte Black & Gold",
-    sizeNote: "42mm · 5 ATM Water Resist",
-    styleSection: "modern-classy",
-    thumb: "assets/prod-acc-watch.svg"
-  },
-  {
-    id: "cat-acc-2",
-    department: "accessories",
-    secondaryDepartment: "men",
-    categoryGroup: "Fashion Accessories",
-    productType: "Full-Grain Belts",
-    name: "Da Milano Reversible Full-Grain Italian Leather Belt",
-    brand: "Da Milano",
-    retailer: "AJIO",
-    retailerClass: "badge-ajio",
-    retailerUrl: "https://www.ajio.com",
-    price: 2499,
-    oldPrice: 3499,
-    discountPct: 29,
-    badge: "Pure Leather",
-    rating: 4.6,
-    ratingCount: 23,
-    color: "Cognac / Black",
-    sizeNote: "30 - 38 Waist · Brushed Buckle",
-    styleSection: "old-money",
-    thumb: "assets/prod-acc-belt.svg"
-  },
-  {
-    id: "cat-acc-3",
-    department: "accessories",
-    secondaryDepartment: "women",
-    categoryGroup: "Jewellery",
-    productType: "Gold Hoops & Studs",
-    name: "Joker & Witch 18K Gold-Plated Layered Chain & Hoops Set",
-    brand: "Joker & Witch",
-    retailer: "Myntra",
-    retailerClass: "badge-myntra",
-    retailerUrl: "https://www.myntra.com",
-    price: 899,
-    oldPrice: 1999,
-    discountPct: 55,
-    badge: "Bestseller",
-    rating: 4.4,
-    ratingCount: 48,
-    color: "Warm Gold",
-    sizeNote: "Anti-Tarnish Finish",
-    styleSection: "modern-classy",
-    thumb: "assets/prod-acc-jewellery.svg"
-  },
-  {
-    id: "cat-acc-4",
-    department: "accessories",
-    secondaryDepartment: "women",
-    categoryGroup: "Bags & Wallets",
-    productType: "Tote & Shoulder Bags",
-    name: "Miraggio Structured Espresso Work Tote & Watch Gift Set",
-    brand: "Miraggio",
-    retailer: "Myntra",
-    retailerClass: "badge-myntra",
-    retailerUrl: "https://www.myntra.com",
-    price: 3299,
-    oldPrice: 4999,
-    discountPct: 34,
-    badge: "Curated Set",
-    rating: 4.6,
-    ratingCount: 33,
-    color: "Espresso & Gold",
-    sizeNote: "Fits 14-inch Laptop",
-    styleSection: "old-money",
-    thumb: "assets/dept-accessories.svg"
-  },
-  {
-    id: "cat-acc-5",
-    department: "accessories",
-    secondaryDepartment: "men",
-    categoryGroup: "Bags & Wallets",
-    productType: "Backpacks",
-    name: "Nappa Dori Explorer Water-Resistant Everyday Backpack",
-    brand: "Nappa Dori",
-    retailer: "Tata CLiQ Luxury",
-    retailerClass: "badge-tatacliq",
-    retailerUrl: "https://luxury.tatacliq.com",
-    price: 5400,
-    oldPrice: 6800,
-    discountPct: 21,
-    badge: "Heritage Craft",
-    rating: 4.8,
-    ratingCount: 29,
-    color: "Forest Teal",
-    sizeNote: "18L · Padded Laptop Sleeve",
-    styleSection: "old-fashion",
     thumb: "assets/prod-kids-backpack.svg"
   }
 ];

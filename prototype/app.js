@@ -289,20 +289,20 @@
 
     const dropCards = [
       {
+        title: "WOMEN'S FASHION",
+        sub: "Blazers, Dresses & Denim",
+        tag: "Women",
+        thumb: "assets/look-modern-classy-2.jpg",
+        dept: "women",
+        cat: "",
+        type: ""
+      },
+      {
         title: "MEN'S FASHION",
         sub: "T-Shirts, Polos & Tailoring",
         tag: "Men",
         thumb: "assets/prod-men-polo-navy.svg",
         dept: "men",
-        cat: "",
-        type: ""
-      },
-      {
-        title: "WOMEN'S FASHION",
-        sub: "Dresses, Blazers & Kurtis",
-        tag: "Women",
-        thumb: "assets/look-modern-classy-2.jpg",
-        dept: "women",
         cat: "",
         type: ""
       },
@@ -316,15 +316,6 @@
         type: ""
       },
       {
-        title: "ACCESSORIES",
-        sub: "Watches, Bags & Jewellery",
-        tag: "Accessories",
-        thumb: "assets/dept-accessories.svg",
-        dept: "accessories",
-        cat: "",
-        type: ""
-      },
-      {
         title: "MEN'S TEES & POLOS",
         sub: "Casual Wear · Up to 56% Off",
         tag: "Trending",
@@ -334,12 +325,21 @@
         type: ""
       },
       {
-        title: "WATCHES & LEATHER",
-        sub: "Verified Luxury & Craft",
+        title: "WOMEN'S ETHNIC & CHIC",
+        sub: "Kurtis, Dresses & Indo-Fusion",
         tag: "Curated",
-        thumb: "assets/prod-acc-watch.svg",
-        dept: "accessories",
-        cat: "Watches",
+        thumb: "assets/prod-women-kurta.svg",
+        dept: "women",
+        cat: "Indian & Indo-Fusion",
+        type: ""
+      },
+      {
+        title: "KIDS FOOTWEAR & CO-ORDS",
+        sub: "Play-Ready Boys & Girls",
+        tag: "New Drop",
+        thumb: "assets/prod-kids-sneakers.svg",
+        dept: "kids",
+        cat: "Kids Footwear",
         type: ""
       }
     ];
@@ -1386,7 +1386,7 @@
       "shopPageSub",
       activeDeptObj
         ? activeDeptObj.description
-        : "Browse Men's Fashion, Women's Fashion, Kid's Fashion & Accessories with instant filters."
+        : "Browse Women's Fashion, Men's Fashion & Kid's Fashion with instant filters."
     );
     setText("shopResultsCount", `${items.length} Item${items.length === 1 ? "" : "s"}`);
 

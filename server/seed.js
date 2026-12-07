@@ -41,7 +41,7 @@ function backfillWardrobeTaxonomy(db) {
   const updateStmt = db.prepare(`
     UPDATE wardrobe_items
     SET department = ?, secondary_department = ?, category_group = ?, product_type = ?
-    WHERE id = ? AND category_group = ''
+    WHERE id = ? AND (category_group = '' OR department = 'accessories' OR secondary_department = 'accessories')
   `);
   for (const inf of INFLUENCERS) {
     for (const item of inf.wardrobeItems || []) {
@@ -56,6 +56,8 @@ function backfillWardrobeTaxonomy(db) {
       }
     }
   }
+  db.prepare("DELETE FROM catalog_items WHERE department = 'accessories'").run();
+  db.prepare("UPDATE catalog_items SET secondary_department = '' WHERE secondary_department = 'accessories'").run();
 }
 
 function seedDatabase(db) {

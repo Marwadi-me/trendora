@@ -38,16 +38,16 @@ test("TRENDORA Full-Stack Auth, RBAC Authorization & Wardrobe Persistence", asyn
   const infJson = await infRes.json();
   assert.equal(infJson.influencers.length, 8);
 
-  // 1b. Departments & Catalog Items (Men, Women, Kids, Accessories)
+  // 1b. Departments & Catalog Items (Women, Men, Kids only — no Accessories)
   const deptRes = await fetch(`${baseUrl}/api/departments`);
   assert.equal(deptRes.status, 200);
   const deptJson = await deptRes.json();
   assert.deepEqual(
     deptJson.departments.map((d) => d.id),
-    ["women", "men", "kids", "accessories"]
+    ["women", "men", "kids"]
   );
 
-  for (const dept of ["men", "women", "kids", "accessories"]) {
+  for (const dept of ["men", "women", "kids"]) {
     const catRes = await fetch(`${baseUrl}/api/catalog/items?department=${dept}`);
     assert.equal(catRes.status, 200);
     const catJson = await catRes.json();

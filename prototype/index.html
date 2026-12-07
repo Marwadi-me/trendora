@@ -120,7 +120,6 @@
           <button class="tab-btn dept-quick-tab" data-dept="men" id="tabDeptMen">👔 Men</button>
           <button class="tab-btn dept-quick-tab" data-dept="women" id="tabDeptWomen">👗 Women</button>
           <button class="tab-btn dept-quick-tab" data-dept="kids" id="tabDeptKids">🧸 Kids</button>
-          <button class="tab-btn dept-quick-tab" data-dept="accessories" id="tabDeptAccessories">⌚ Accessories</button>
           <button class="tab-btn" data-tab="sections" id="tabSections">🏛️ Style Sections</button>
           <button class="tab-btn" data-tab="influencers" id="tabInfluencers">✦ Influencer Wardrobes</button>
           <button class="tab-btn" data-tab="my-wardrobe" id="tabMyWardrobe">
@@ -191,12 +190,12 @@
         </div>
       </div>
 
-      <!-- Shop by Department Strip (Men, Women, Kids, Accessories) -->
+      <!-- Shop by Department Strip (Men, Women, Kids) -->
       <div class="discover-block">
         <div class="section-header">
           <div>
             <h2 class="section-title">Shop by Department</h2>
-            <p class="section-sub">Browse Men's Casual &amp; Tailoring, Women's Fashion, Kid's Wear, and Accessories with instant filters.</p>
+            <p class="section-sub">Browse Women's Fashion, Men's Fashion, and Kid's Wear with instant filters.</p>
           </div>
           <button class="link-action-btn" onclick="openShopDepartment('all')">Explore Full Catalog →</button>
         </div>
@@ -263,7 +262,7 @@
         <div class="shop-header-row">
           <div>
             <h1 class="shop-page-title" id="shopPageTitle">Shop All Departments</h1>
-            <p class="shop-page-sub" id="shopPageSub">Filter across Men's Fashion, Women's Fashion, Kid's Fashion &amp; Accessories.</p>
+            <p class="shop-page-sub" id="shopPageSub">Filter across Women's Fashion, Men's Fashion &amp; Kid's Fashion.</p>
           </div>
           <div class="shop-toolbar-controls">
             <button type="button" class="btn-mobile-filters" id="toggleMobileFiltersBtn">⚙ Filters</button>
@@ -467,7 +466,6 @@
                   <option value="women">Women's Fashion</option>
                   <option value="men">Men's Fashion</option>
                   <option value="kids">Kid's Fashion</option>
-                  <option value="accessories">Accessories</option>
                 </select>
               </div>
               <div class="form-group">
@@ -531,10 +529,9 @@
       </div>
       <div class="footer-links-col">
         <h4>Departments</h4>
-        <a href="#men" onclick="openShopDepartment('men'); return false;">Men's Fashion</a>
         <a href="#women" onclick="openShopDepartment('women'); return false;">Women's Fashion</a>
+        <a href="#men" onclick="openShopDepartment('men'); return false;">Men's Fashion</a>
         <a href="#kids" onclick="openShopDepartment('kids'); return false;">Kid's Fashion</a>
-        <a href="#accessories" onclick="openShopDepartment('accessories'); return false;">Accessories</a>
       </div>
       <div class="footer-links-col">
         <h4>Style Sections</h4>
