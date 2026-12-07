@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#e6eef8"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0b0b0b" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <ellipse cx="200" cy="435" rx="110" ry="16" fill="#0b0b0b" opacity="0.06"/>
+  
+    <g filter="url(#shadow)">
+      <!-- Kids striped knit sweater (left) -->
+      <path d="M88 145 L114 132 L156 132 L182 145 L212 225 L190 236 L172 192 L172 340 L98 340 L98 192 L80 236 L58 225 Z" fill="#1d4ed8"/>
+      <rect x="98" y="190" width="74" height="14" fill="#facc15"/>
+      <rect x="98" y="222" width="74" height="14" fill="#ffffff" opacity="0.85"/>
+      <rect x="98" y="254" width="74" height="14" fill="#facc15"/>
+      <path d="M114 132 C122 148 148 148 156 132" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+      <!-- Kids pastel cardigan & skirt (right) -->
+      <path d="M222 150 L246 138 L286 138 L310 150 L338 226 L316 236 L300 194 L300 296 L232 296 L232 194 L216 236 L194 226 Z" fill="#f472b6"/>
+      <line x1="266" y1="148" x2="266" y2="296" stroke="#db2777" stroke-width="2"/>
+      <path d="M232 296 L300 296 L314 366 L218 366 Z" fill="#334155"/>
+    </g>
+  
+</svg>

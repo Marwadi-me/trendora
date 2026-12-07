@@ -55,6 +55,10 @@ function initDatabase(dbPath) {
       id TEXT PRIMARY KEY,
       influencer_id TEXT NOT NULL REFERENCES influencers(id) ON DELETE CASCADE,
       category TEXT NOT NULL,
+      department TEXT NOT NULL DEFAULT 'women',
+      secondary_department TEXT NOT NULL DEFAULT '',
+      category_group TEXT NOT NULL DEFAULT '',
+      product_type TEXT NOT NULL DEFAULT '',
       name TEXT NOT NULL,
       brand TEXT NOT NULL,
       retailer TEXT NOT NULL,
@@ -66,6 +70,30 @@ function initDatabase(dbPath) {
       bought_date TEXT NOT NULL DEFAULT 'Bought recently',
       size_note TEXT NOT NULL DEFAULT 'Standard Fit',
       creator_note TEXT NOT NULL DEFAULT '',
+      style_section TEXT NOT NULL DEFAULT 'modern-classy',
+      thumb TEXT NOT NULL DEFAULT 'assets/look-modern-classy-1.jpg',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS catalog_items (
+      id TEXT PRIMARY KEY,
+      department TEXT NOT NULL,
+      secondary_department TEXT NOT NULL DEFAULT '',
+      category_group TEXT NOT NULL,
+      product_type TEXT NOT NULL,
+      name TEXT NOT NULL,
+      brand TEXT NOT NULL,
+      retailer TEXT NOT NULL,
+      retailer_class TEXT NOT NULL DEFAULT '',
+      retailer_url TEXT NOT NULL DEFAULT 'https://www.myntra.com',
+      price INTEGER NOT NULL,
+      old_price INTEGER NOT NULL,
+      discount_pct INTEGER NOT NULL DEFAULT 0,
+      badge TEXT NOT NULL DEFAULT '',
+      rating REAL NOT NULL DEFAULT 4.4,
+      rating_count INTEGER NOT NULL DEFAULT 18,
+      color TEXT NOT NULL DEFAULT 'Classic',
+      size_note TEXT NOT NULL DEFAULT 'Standard Fit',
       style_section TEXT NOT NULL DEFAULT 'modern-classy',
       thumb TEXT NOT NULL DEFAULT 'assets/look-modern-classy-1.jpg',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -136,6 +164,22 @@ function initDatabase(dbPath) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  const cols = db
+    .prepare("PRAGMA table_info(wardrobe_items)")
+    .all()
+    .map((c) => c.name);
+  const migrations = [
+    ["department", "TEXT NOT NULL DEFAULT 'women'"],
+    ["secondary_department", "TEXT NOT NULL DEFAULT ''"],
+    ["category_group", "TEXT NOT NULL DEFAULT ''"],
+    ["product_type", "TEXT NOT NULL DEFAULT ''"]
+  ];
+  for (const [col, def] of migrations) {
+    if (!cols.includes(col)) {
+      db.exec(`ALTER TABLE wardrobe_items ADD COLUMN ${col} ${def};`);
+    }
+  }
 
   return db;
 }

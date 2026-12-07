@@ -35,6 +35,22 @@
             <span class="brand-tagline">Curated Style &amp; Social Wardrobes</span>
           </span>
         </a>
+
+        <div class="categories-mega-wrapper" id="categoriesMegaWrapper">
+          <button type="button" class="btn-categories-trigger" id="categoriesMenuBtn" aria-expanded="false" aria-controls="categoriesMegaMenu">
+            <span>Categories</span>
+            <span class="categories-caret">▾</span>
+          </button>
+
+          <div class="categories-mega-menu" id="categoriesMegaMenu" style="display: none;">
+            <div class="mega-dept-rail" id="megaDeptRail">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="mega-subcats-panel" id="megaSubcatsPanel">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="nav-center">
@@ -100,6 +116,11 @@
       <div class="sub-nav-inner">
         <div class="nav-tabs" role="tablist" id="topNavTabs">
           <button class="tab-btn active" data-tab="discover" id="tabDiscover">🔥 Discover</button>
+          <button class="tab-btn" data-tab="shop" id="tabShop">🛍️ Shop Catalog</button>
+          <button class="tab-btn dept-quick-tab" data-dept="men" id="tabDeptMen">👔 Men</button>
+          <button class="tab-btn dept-quick-tab" data-dept="women" id="tabDeptWomen">👗 Women</button>
+          <button class="tab-btn dept-quick-tab" data-dept="kids" id="tabDeptKids">🧸 Kids</button>
+          <button class="tab-btn dept-quick-tab" data-dept="accessories" id="tabDeptAccessories">⌚ Accessories</button>
           <button class="tab-btn" data-tab="sections" id="tabSections">🏛️ Style Sections</button>
           <button class="tab-btn" data-tab="influencers" id="tabInfluencers">✦ Influencer Wardrobes</button>
           <button class="tab-btn" data-tab="my-wardrobe" id="tabMyWardrobe">
@@ -170,6 +191,21 @@
         </div>
       </div>
 
+      <!-- Shop by Department Strip (Men, Women, Kids, Accessories) -->
+      <div class="discover-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Department</h2>
+            <p class="section-sub">Browse Men's Casual &amp; Tailoring, Women's Fashion, Kid's Wear, and Accessories with instant filters.</p>
+          </div>
+          <button class="link-action-btn" onclick="openShopDepartment('all')">Explore Full Catalog →</button>
+        </div>
+
+        <div class="dept-drop-grid" id="departmentCardsStrip">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
       <!-- Browse By Style Section Strip -->
       <div class="discover-block">
         <div class="section-header">
@@ -214,6 +250,87 @@
 
         <div class="looks-grid" id="looksGrid">
           <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PANE 1B: DEPARTMENT & CATEGORY SHOP CATALOG
+         =================================================== -->
+    <section class="tab-pane" id="paneShop" style="display: none;">
+      <div class="shop-breadcrumb-bar">
+        <div class="shop-breadcrumb" id="shopBreadcrumb">TRENDORA / Shop Catalog</div>
+        <div class="shop-header-row">
+          <div>
+            <h1 class="shop-page-title" id="shopPageTitle">Shop All Departments</h1>
+            <p class="shop-page-sub" id="shopPageSub">Filter across Men's Fashion, Women's Fashion, Kid's Fashion &amp; Accessories.</p>
+          </div>
+          <div class="shop-toolbar-controls">
+            <button type="button" class="btn-mobile-filters" id="toggleMobileFiltersBtn">⚙ Filters</button>
+            <span class="results-badge" id="shopResultsCount">0 Items</span>
+            <select id="shopSortSelect" class="shop-sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <!-- Left Filters Sidebar -->
+        <aside class="shop-filters-sidebar" id="shopFiltersSidebar">
+          <div class="filters-header-row">
+            <h2>Filters</h2>
+            <button type="button" class="btn-clear-filters" id="clearShopFiltersBtn">Clear All</button>
+          </div>
+
+          <div class="applied-filters-box" id="appliedFiltersBox">
+            <!-- Active filter chips rendered by app.js -->
+          </div>
+
+          <div class="filter-group">
+            <h3>Department</h3>
+            <div class="filter-options-list" id="filterDepartmentList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Category</h3>
+            <div class="filter-options-list" id="filterCategoryList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Product Type</h3>
+            <div class="filter-options-list" id="filterProductTypeList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Brand</h3>
+            <div class="filter-options-list" id="filterBrandList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price</h3>
+            <div class="filter-options-list" id="filterPriceList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Style Aesthetic</h3>
+            <div class="filter-options-list" id="filterStyleList"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Retailer</h3>
+            <div class="filter-options-list" id="filterRetailerList"></div>
+          </div>
+        </aside>
+
+        <!-- Right 4-Column Product Grid -->
+        <div class="shop-catalog-main">
+          <div class="shop-catalog-grid" id="shopCatalogGrid">
+            <!-- Populated by app.js -->
+          </div>
         </div>
       </div>
     </section>
@@ -345,6 +462,15 @@
                 <input type="text" id="csBrand" placeholder="e.g. Massimo Dutti" required>
               </div>
               <div class="form-group">
+                <label for="csDepartment">Department</label>
+                <select id="csDepartment">
+                  <option value="women">Women's Fashion</option>
+                  <option value="men">Men's Fashion</option>
+                  <option value="kids">Kid's Fashion</option>
+                  <option value="accessories">Accessories</option>
+                </select>
+              </div>
+              <div class="form-group">
                 <label for="csCategory">Category</label>
                 <select id="csCategory">
                   <option value="Outerwear">Outerwear</option>
@@ -404,6 +530,13 @@
         <p class="footer-desc">Social fashion discovery &amp; curated digital wardrobes. Explore verified influencer closets across Modern Classy, Old Fashion, Quiet Luxury, Indo-Fusion, and Streetwear.</p>
       </div>
       <div class="footer-links-col">
+        <h4>Departments</h4>
+        <a href="#men" onclick="openShopDepartment('men'); return false;">Men's Fashion</a>
+        <a href="#women" onclick="openShopDepartment('women'); return false;">Women's Fashion</a>
+        <a href="#kids" onclick="openShopDepartment('kids'); return false;">Kid's Fashion</a>
+        <a href="#accessories" onclick="openShopDepartment('accessories'); return false;">Accessories</a>
+      </div>
+      <div class="footer-links-col">
         <h4>Style Sections</h4>
         <a href="#modern-classy" onclick="jumpToStyleSection('modern-classy'); return false;">Modern Classy</a>
         <a href="#old-fashion" onclick="jumpToStyleSection('old-fashion'); return false;">Old Fashion &amp; Heritage</a>
@@ -436,6 +569,10 @@
     <button class="mobile-nav-item active" data-tab="discover">
       <span class="nav-icon">🔥</span>
       <span class="nav-label">Discover</span>
+    </button>
+    <button class="mobile-nav-item" data-tab="shop">
+      <span class="nav-icon">🛍️</span>
+      <span class="nav-label">Shop</span>
     </button>
     <button class="mobile-nav-item" data-tab="sections">
       <span class="nav-icon">🏛️</span>

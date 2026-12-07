@@ -5,8 +5,10 @@
 
 (function () {
   let STYLE_SECTIONS = window.TRENDORA_DATA?.STYLE_SECTIONS || [];
+  let DEPARTMENTS = window.TRENDORA_DATA?.DEPARTMENTS || [];
   let INFLUENCERS = window.TRENDORA_DATA?.INFLUENCERS || [];
   let CREATOR_LOOKS = window.TRENDORA_DATA?.CREATOR_LOOKS || [];
+  let CATALOG_ITEMS = window.TRENDORA_DATA?.CATALOG_ITEMS || [];
 
   let currentUser = null;
   let userData = {
@@ -23,6 +25,18 @@
   let activeRetailer = null;
   let activeInfFilter = "all";
   let searchQuery = "";
+
+  let activeMegaDeptId = "men";
+  let shopFilters = {
+    department: "all",
+    category: "",
+    productType: "",
+    brand: "",
+    priceRange: "",
+    style: "all",
+    retailer: "",
+    sort: "featured"
+  };
 
   let currentOpenLook = null;
   let currentInfluencerId = null;
@@ -55,15 +69,19 @@
     try {
       currentUser = await window.TrendoraAuth.getSession();
 
-      const [secRes, lookRes, infRes] = await Promise.all([
+      const [secRes, deptRes, lookRes, infRes, catRes] = await Promise.all([
         api("/api/sections"),
+        api("/api/departments"),
         api("/api/looks"),
-        api("/api/influencers")
+        api("/api/influencers"),
+        api("/api/catalog/items")
       ]);
 
       STYLE_SECTIONS = secRes.sections || STYLE_SECTIONS;
+      DEPARTMENTS = deptRes.departments || DEPARTMENTS;
       CREATOR_LOOKS = lookRes.looks || CREATOR_LOOKS;
       INFLUENCERS = infRes.influencers || INFLUENCERS;
+      CATALOG_ITEMS = catRes.items || CATALOG_ITEMS;
 
       if (currentUser) {
         userData = await api("/api/wardrobe/me");
@@ -81,9 +99,12 @@
     }
 
     syncAuthUI();
+    renderCategoriesMegaMenu();
+    renderDepartmentDropStrip();
     renderStyleCardsStrip();
     renderFeaturedInfluencers();
     renderLooksGrid();
+    renderShopCatalog();
     renderStyleSectionsDirectory();
     renderInfluencersDirectory();
     renderMyWardrobe();
@@ -166,7 +187,171 @@
   }
 
   // ==========================================
-  // 2. RENDER: DISCOVER STYLE CARDS & INFLUENCERS
+  // 2. RENDER: CATEGORIES MEGA-MENU & SHOP DROP
+  // ==========================================
+  function toggleMegaMenu(forceState) {
+    const menu = document.getElementById("categoriesMegaMenu");
+    const btn = document.getElementById("categoriesMenuBtn");
+    if (!menu || !btn) return;
+    const shouldOpen =
+      typeof forceState === "boolean" ? forceState : menu.style.display !== "grid";
+    menu.style.display = shouldOpen ? "grid" : "none";
+    btn.classList.toggle("open", shouldOpen);
+    btn.setAttribute("aria-expanded", String(shouldOpen));
+  }
+
+  function renderCategoriesMegaMenu() {
+    const rail = document.getElementById("megaDeptRail");
+    const panel = document.getElementById("megaSubcatsPanel");
+    if (!rail || !panel || !DEPARTMENTS.length) return;
+
+    const activeDept = DEPARTMENTS.find((d) => d.id === activeMegaDeptId) || DEPARTMENTS[0];
+
+    rail.innerHTML =
+      DEPARTMENTS.map(
+        (dept) => `
+      <button type="button" class="mega-dept-item ${dept.id === activeDept.id ? "active" : ""}" data-mega-dept="${esc(dept.id)}">
+        <span>${esc(dept.label)}</span>
+        <span class="mega-dept-arrow">›</span>
+      </button>
+    `
+      ).join("") +
+      `<div class="mega-dept-divider"></div>
+       <button type="button" class="mega-dept-item" data-mega-all="true">
+         <span>All Departments</span>
+         <span class="mega-dept-arrow">→</span>
+       </button>`;
+
+    panel.innerHTML = `
+      <div class="mega-panel-header">
+        <div>
+          <h3>${esc(activeDept.label)}</h3>
+          <span>${esc(activeDept.subtitle)}</span>
+        </div>
+        <button type="button" class="link-action-btn" onclick="openShopDepartment('${esc(activeDept.id)}')">
+          View All ${esc(activeDept.shortLabel)} →
+        </button>
+      </div>
+      <div class="mega-subcats-columns">
+        ${(activeDept.groups || [])
+          .map(
+            (group) => `
+          <div class="mega-group-col">
+            <h4 onclick="openShopDepartment('${esc(activeDept.id)}', '${esc(group.title)}')">${esc(group.title)}</h4>
+            <div class="mega-subcat-links">
+              ${(group.items || [])
+                .map(
+                  (subItem) => `
+                <button type="button" class="mega-subcat-link" onclick="openShopDepartment('${esc(activeDept.id)}', '${esc(group.title)}', '${esc(subItem)}')">
+                  ${esc(subItem)}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    rail.querySelectorAll("[data-mega-dept]").forEach((btn) => {
+      btn.addEventListener("mouseenter", () => {
+        activeMegaDeptId = btn.dataset.megaDept;
+        renderCategoriesMegaMenu();
+      });
+      btn.addEventListener("click", () => {
+        openShopDepartment(btn.dataset.megaDept);
+      });
+    });
+
+    rail.querySelector("[data-mega-all]")?.addEventListener("click", () => {
+      openShopDepartment("all");
+    });
+  }
+
+  function renderDepartmentDropStrip() {
+    const container = document.getElementById("departmentCardsStrip");
+    if (!container) return;
+
+    const dropCards = [
+      {
+        title: "MEN'S FASHION",
+        sub: "T-Shirts, Polos & Tailoring",
+        tag: "Men",
+        thumb: "assets/prod-men-polo-navy.svg",
+        dept: "men",
+        cat: "",
+        type: ""
+      },
+      {
+        title: "WOMEN'S FASHION",
+        sub: "Dresses, Blazers & Kurtis",
+        tag: "Women",
+        thumb: "assets/look-modern-classy-2.jpg",
+        dept: "women",
+        cat: "",
+        type: ""
+      },
+      {
+        title: "KID'S WEAR",
+        sub: "Boys, Girls & Footwear",
+        tag: "Kids",
+        thumb: "assets/dept-kids-fashion.svg",
+        dept: "kids",
+        cat: "",
+        type: ""
+      },
+      {
+        title: "ACCESSORIES",
+        sub: "Watches, Bags & Jewellery",
+        tag: "Accessories",
+        thumb: "assets/dept-accessories.svg",
+        dept: "accessories",
+        cat: "",
+        type: ""
+      },
+      {
+        title: "MEN'S TEES & POLOS",
+        sub: "Casual Wear · Up to 56% Off",
+        tag: "Trending",
+        thumb: "assets/prod-men-tee-black.svg",
+        dept: "men",
+        cat: "Tops",
+        type: ""
+      },
+      {
+        title: "WATCHES & LEATHER",
+        sub: "Verified Luxury & Craft",
+        tag: "Curated",
+        thumb: "assets/prod-acc-watch.svg",
+        dept: "accessories",
+        cat: "Watches",
+        type: ""
+      }
+    ];
+
+    container.innerHTML = dropCards
+      .map(
+        (card) => `
+      <article class="dept-drop-card" onclick="openShopDepartment('${esc(card.dept)}', '${esc(card.cat)}', '${esc(card.type)}')">
+        <div class="dept-drop-media">
+          <img src="${esc(card.thumb)}" alt="${esc(card.title)}" loading="lazy">
+          <span class="dept-drop-tag">${esc(card.tag)}</span>
+        </div>
+        <div class="dept-drop-body">
+          <div class="dept-drop-title">${esc(card.title)}</div>
+          <div class="dept-drop-sub">${esc(card.sub)}</div>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  // ==========================================
+  // 2B. RENDER: DISCOVER STYLE CARDS & INFLUENCERS
   // ==========================================
   function renderStyleCardsStrip() {
     const container = document.getElementById("styleCardsStrip");
@@ -1043,7 +1228,441 @@
   };
 
   // ==========================================
-  // 8. NAVIGATION, FILTERS & EVENTS
+  // 8. SHOP CATALOG (MEN, WOMEN, KIDS, ACCESSORIES)
+  // ==========================================
+  const PRICE_RANGES = [
+    { id: "under-1500", label: "Under ₹1,500", min: 0, max: 1499 },
+    { id: "1500-3500", label: "₹1,500 – ₹3,500", min: 1500, max: 3500 },
+    { id: "3500-7500", label: "₹3,500 – ₹7,500", min: 3501, max: 7500 },
+    { id: "above-7500", label: "Above ₹7,500", min: 7501, max: Infinity }
+  ];
+
+  function matchesPriceRange(price, rangeId) {
+    if (!rangeId) return true;
+    const found = PRICE_RANGES.find((r) => r.id === rangeId);
+    if (!found) return true;
+    return price >= found.min && price <= found.max;
+  }
+
+  function getFilteredShopItems(overrides = {}) {
+    const f = { ...shopFilters, ...overrides };
+    const q = searchQuery.trim().toLowerCase();
+
+    const list = (CATALOG_ITEMS || []).filter((item) => {
+      if (f.department && f.department !== "all") {
+        const matchDept =
+          (item.department || "").toLowerCase() === f.department ||
+          (item.secondaryDepartment || "").toLowerCase() === f.department;
+        if (!matchDept) return false;
+      }
+      if (f.category) {
+        if ((item.categoryGroup || "").toLowerCase() !== f.category.toLowerCase()) return false;
+      }
+      if (f.productType) {
+        if ((item.productType || "").toLowerCase() !== f.productType.toLowerCase()) return false;
+      }
+      if (f.brand) {
+        if ((item.brand || "").toLowerCase() !== f.brand.toLowerCase()) return false;
+      }
+      if (f.style && f.style !== "all") {
+        if ((item.styleSection || "").toLowerCase() !== f.style.toLowerCase()) return false;
+      }
+      if (f.retailer) {
+        if ((item.retailer || "").toLowerCase() !== f.retailer.toLowerCase()) return false;
+      }
+      if (!matchesPriceRange(Number(item.price) || 0, f.priceRange)) {
+        return false;
+      }
+      if (q) {
+        const hay = `${item.name} ${item.brand} ${item.productType} ${item.categoryGroup} ${item.retailer} ${item.influencerHandle || ""} ${item.styleSection}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (f.sort === "price-asc") {
+      return [...list].sort((a, b) => a.price - b.price);
+    }
+    if (f.sort === "price-desc") {
+      return [...list].sort((a, b) => b.price - a.price);
+    }
+    if (f.sort === "discount") {
+      return [...list].sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0));
+    }
+    return list;
+  }
+
+  window.openShopDepartment = function (deptId = "all", categoryGroup = "", productType = "") {
+    shopFilters.department = deptId || "all";
+    shopFilters.category = categoryGroup || "";
+    shopFilters.productType = productType || "";
+    shopFilters.brand = "";
+    shopFilters.priceRange = "";
+    shopFilters.retailer = "";
+    toggleMegaMenu(false);
+    switchTab("shop");
+    renderShopCatalog();
+  };
+
+  window.setShopFilter = function (key, value) {
+    if (key === "department") {
+      shopFilters.department = value;
+      shopFilters.category = "";
+      shopFilters.productType = "";
+      shopFilters.brand = "";
+    } else if (key === "category") {
+      shopFilters.category = shopFilters.category === value ? "" : value;
+      shopFilters.productType = "";
+    } else if (key === "productType") {
+      shopFilters.productType = shopFilters.productType === value ? "" : value;
+    } else if (key === "brand") {
+      shopFilters.brand = shopFilters.brand === value ? "" : value;
+    } else if (key === "priceRange") {
+      shopFilters.priceRange = shopFilters.priceRange === value ? "" : value;
+    } else if (key === "style") {
+      shopFilters.style = shopFilters.style === value ? "all" : value;
+    } else if (key === "retailer") {
+      shopFilters.retailer = shopFilters.retailer === value ? "" : value;
+    }
+    syncDeptQuickTabs();
+    renderShopCatalog();
+  };
+
+  window.clearAllShopFilters = function () {
+    shopFilters = {
+      department: "all",
+      category: "",
+      productType: "",
+      brand: "",
+      priceRange: "",
+      style: "all",
+      retailer: "",
+      sort: shopFilters.sort || "featured"
+    };
+    syncDeptQuickTabs();
+    renderShopCatalog();
+  };
+
+  function syncDeptQuickTabs() {
+    document.querySelectorAll(".dept-quick-tab").forEach((btn) => {
+      const isMatch = activeTab === "shop" && shopFilters.department === btn.dataset.dept;
+      btn.classList.toggle("active", isMatch);
+    });
+  }
+
+  function renderShopCatalog() {
+    const grid = document.getElementById("shopCatalogGrid");
+    if (!grid) return;
+
+    const activeDeptObj = DEPARTMENTS.find((d) => d.id === shopFilters.department);
+    const items = getFilteredShopItems();
+
+    // Header & Breadcrumb
+    const crumbs = ["TRENDORA", "Shop Catalog"];
+    if (activeDeptObj) crumbs.push(activeDeptObj.label);
+    if (shopFilters.category) crumbs.push(shopFilters.category);
+    if (shopFilters.productType) crumbs.push(shopFilters.productType);
+    setText("shopBreadcrumb", crumbs.join(" / "));
+
+    const titleText =
+      shopFilters.productType ||
+      shopFilters.category ||
+      activeDeptObj?.label ||
+      "Shop All Departments";
+    setText("shopPageTitle", titleText);
+    setText(
+      "shopPageSub",
+      activeDeptObj
+        ? activeDeptObj.description
+        : "Browse Men's Fashion, Women's Fashion, Kid's Fashion & Accessories with instant filters."
+    );
+    setText("shopResultsCount", `${items.length} Item${items.length === 1 ? "" : "s"}`);
+
+    // Applied Filter Chips
+    const appliedBox = document.getElementById("appliedFiltersBox");
+    if (appliedBox) {
+      const chips = [];
+      if (shopFilters.department !== "all" && activeDeptObj) {
+        chips.push({ key: "department", resetVal: "all", label: `Department: ${activeDeptObj.label}` });
+      }
+      if (shopFilters.category) {
+        chips.push({ key: "category", resetVal: "", label: `Category: ${shopFilters.category}` });
+      }
+      if (shopFilters.productType) {
+        chips.push({ key: "productType", resetVal: "", label: `Type: ${shopFilters.productType}` });
+      }
+      if (shopFilters.brand) {
+        chips.push({ key: "brand", resetVal: "", label: `Brand: ${shopFilters.brand}` });
+      }
+      if (shopFilters.priceRange) {
+        const pr = PRICE_RANGES.find((r) => r.id === shopFilters.priceRange);
+        if (pr) chips.push({ key: "priceRange", resetVal: "", label: `Price: ${pr.label}` });
+      }
+      if (shopFilters.style && shopFilters.style !== "all") {
+        const st = STYLE_SECTIONS.find((s) => s.id === shopFilters.style);
+        chips.push({ key: "style", resetVal: "all", label: `Style: ${st ? st.label : shopFilters.style}` });
+      }
+      if (shopFilters.retailer) {
+        chips.push({ key: "retailer", resetVal: "", label: `Retailer: ${shopFilters.retailer}` });
+      }
+
+      appliedBox.innerHTML = chips.length
+        ? chips
+            .map(
+              (c) => `
+          <button type="button" class="applied-filter-chip" onclick="setShopFilter('${c.key}', '${esc(c.key === "department" ? "all" : c.key === "style" ? "all" : shopFilters[c.key])}')">
+            <span>${esc(c.label)}</span>
+            <span>×</span>
+          </button>
+        `
+            )
+            .join("")
+        : `<span style="font-size:0.74rem; color:var(--text-dim);">No active filters — showing full catalog.</span>`;
+    }
+
+    // Sidebar Options scoped dynamically
+    const deptScopeItems = getFilteredShopItems({
+      category: "",
+      productType: "",
+      brand: "",
+      priceRange: "",
+      style: "all",
+      retailer: ""
+    });
+
+    const deptListEl = document.getElementById("filterDepartmentList");
+    if (deptListEl) {
+      const allCount = (CATALOG_ITEMS || []).length;
+      deptListEl.innerHTML =
+        `<button type="button" class="filter-option-btn ${shopFilters.department === "all" ? "active" : ""}" onclick="setShopFilter('department', 'all')">
+          <span>All Departments</span>
+          <span class="filter-option-count">${allCount}</span>
+        </button>` +
+        DEPARTMENTS.map((d) => {
+          const count = (CATALOG_ITEMS || []).filter(
+            (i) => i.department === d.id || i.secondaryDepartment === d.id
+          ).length;
+          return `
+            <button type="button" class="filter-option-btn ${shopFilters.department === d.id ? "active" : ""}" onclick="setShopFilter('department', '${esc(d.id)}')">
+              <span>${esc(d.label)}</span>
+              <span class="filter-option-count">${count}</span>
+            </button>
+          `;
+        }).join("");
+    }
+
+    const catMap = new Map();
+    for (const item of deptScopeItems) {
+      const cat = item.categoryGroup || "Other";
+      catMap.set(cat, (catMap.get(cat) || 0) + 1);
+    }
+    const catListEl = document.getElementById("filterCategoryList");
+    if (catListEl) {
+      catListEl.innerHTML = [...catMap.entries()]
+        .map(
+          ([cat, cnt]) => `
+        <button type="button" class="filter-option-btn ${shopFilters.category === cat ? "active" : ""}" onclick="setShopFilter('category', '${esc(cat)}')">
+          <span>${esc(cat)}</span>
+          <span class="filter-option-count">${cnt}</span>
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    const catScopeItems = getFilteredShopItems({
+      productType: "",
+      brand: "",
+      priceRange: "",
+      style: "all",
+      retailer: ""
+    });
+    const typeMap = new Map();
+    for (const item of catScopeItems) {
+      const pt = item.productType || item.categoryGroup || "Piece";
+      typeMap.set(pt, (typeMap.get(pt) || 0) + 1);
+    }
+    const typeListEl = document.getElementById("filterProductTypeList");
+    if (typeListEl) {
+      typeListEl.innerHTML = [...typeMap.entries()]
+        .map(
+          ([pt, cnt]) => `
+        <button type="button" class="filter-option-btn ${shopFilters.productType === pt ? "active" : ""}" onclick="setShopFilter('productType', '${esc(pt)}')">
+          <span>${esc(pt)}</span>
+          <span class="filter-option-count">${cnt}</span>
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    const brandMap = new Map();
+    for (const item of catScopeItems) {
+      brandMap.set(item.brand, (brandMap.get(item.brand) || 0) + 1);
+    }
+    const brandListEl = document.getElementById("filterBrandList");
+    if (brandListEl) {
+      brandListEl.innerHTML = [...brandMap.entries()]
+        .slice(0, 12)
+        .map(
+          ([brand, cnt]) => `
+        <button type="button" class="filter-option-btn ${shopFilters.brand === brand ? "active" : ""}" onclick="setShopFilter('brand', '${esc(brand)}')">
+          <span>${esc(brand)}</span>
+          <span class="filter-option-count">${cnt}</span>
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    const priceListEl = document.getElementById("filterPriceList");
+    if (priceListEl) {
+      priceListEl.innerHTML = PRICE_RANGES.map((pr) => {
+        const cnt = catScopeItems.filter((i) => matchesPriceRange(i.price, pr.id)).length;
+        return `
+          <button type="button" class="filter-option-btn ${shopFilters.priceRange === pr.id ? "active" : ""}" onclick="setShopFilter('priceRange', '${pr.id}')">
+            <span>${esc(pr.label)}</span>
+            <span class="filter-option-count">${cnt}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    const styleListEl = document.getElementById("filterStyleList");
+    if (styleListEl) {
+      styleListEl.innerHTML = STYLE_SECTIONS.filter((s) => s.id !== "all")
+        .map((st) => {
+          const cnt = catScopeItems.filter((i) => i.styleSection === st.id).length;
+          if (!cnt && shopFilters.style !== st.id) return "";
+          return `
+            <button type="button" class="filter-option-btn ${shopFilters.style === st.id ? "active" : ""}" onclick="setShopFilter('style', '${esc(st.id)}')">
+              <span>${esc(st.label)}</span>
+              <span class="filter-option-count">${cnt}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    const retMap = new Map();
+    for (const item of catScopeItems) {
+      retMap.set(item.retailer, (retMap.get(item.retailer) || 0) + 1);
+    }
+    const retListEl = document.getElementById("filterRetailerList");
+    if (retListEl) {
+      retListEl.innerHTML = [...retMap.entries()]
+        .map(
+          ([ret, cnt]) => `
+        <button type="button" class="filter-option-btn ${shopFilters.retailer === ret ? "active" : ""}" onclick="setShopFilter('retailer', '${esc(ret)}')">
+          <span>${esc(ret)}</span>
+          <span class="filter-option-count">${cnt}</span>
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    // Render 4-Column Product Grid
+    if (!items.length) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-muted);">
+          <p style="font-size: 2rem; margin-bottom: 8px;">🛍️</p>
+          <h3 style="color: var(--ink); margin-bottom: 6px;">No matching items in this filter</h3>
+          <p>Try clearing one of your active filters or switching departments.</p>
+          <button type="button" class="hero-cta-btn" onclick="clearAllShopFilters()" style="margin-top: 14px;">Clear All Filters</button>
+        </div>
+      `;
+      return;
+    }
+
+    const savedKeys = new Set((userData?.savedItems || []).map((s) => s.itemKey || s.id));
+
+    grid.innerHTML = items
+      .map((item) => {
+        const isSaved = savedKeys.has(item.id);
+        const disc =
+          item.discountPct ||
+          (item.oldPrice > item.price
+            ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100)
+            : 0);
+        return `
+          <article class="catalog-product-card">
+            <div class="catalog-card-media">
+              <img src="${esc(item.thumb)}" alt="${esc(item.name)}" loading="lazy">
+              ${item.badge ? `<span class="catalog-card-badge">${esc(item.badge)}</span>` : ""}
+              <button type="button" class="catalog-save-btn ${isSaved ? "saved" : ""}" onclick="saveCatalogItem('${esc(item.id)}')" title="${isSaved ? "Saved in Wardrobe" : "Save to My Wardrobe"}">
+                ${isSaved ? "✓" : "♡"}
+              </button>
+            </div>
+            <div class="catalog-card-body">
+              <div class="catalog-brand-row">
+                <span class="catalog-brand-name">${esc(item.brand)}</span>
+                <span class="preview-retailer-badge ${esc(item.retailerClass)}">${esc(item.retailer)}</span>
+              </div>
+              <h3 class="catalog-product-title" title="${esc(item.name)}">${esc(item.name)}</h3>
+              <div class="catalog-price-row">
+                <span class="catalog-price-now">₹${formatINR(item.price)}</span>
+                ${item.oldPrice > item.price ? `<span class="catalog-price-old">₹${formatINR(item.oldPrice)}</span>` : ""}
+                ${disc > 0 ? `<span class="catalog-discount-off">${disc}% off</span>` : ""}
+              </div>
+              <div class="catalog-meta-row">
+                <span class="catalog-rating-pill">${Number(item.rating || 4.5).toFixed(1)} ★ (${item.ratingCount || 18})</span>
+                ${
+                  item.influencerHandle
+                    ? `<button type="button" class="catalog-creator-link" onclick="openInfluencerWardrobe('${esc(item.influencerId)}')">Worn by ${esc(item.influencerHandle)} ↗</button>`
+                    : `<span>${esc(item.productType || item.categoryGroup)}</span>`
+                }
+              </div>
+              <button type="button" class="catalog-buy-btn" onclick="openRedirectForCatalogItem('${esc(item.id)}')">
+                Buy on ${esc(item.retailer)} →
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  window.saveCatalogItem = async function (itemId) {
+    if (!requireSignedIn("save pieces to your wardrobe")) return;
+    const item = CATALOG_ITEMS.find((i) => i.id === itemId);
+    if (!item) return;
+
+    try {
+      const res = await window.TrendoraAuth.apiRequest("/api/wardrobe/saved", {
+        method: "POST",
+        body: JSON.stringify({
+          itemKey: item.id,
+          name: item.name,
+          brand: item.brand,
+          price: item.price,
+          retailer: item.retailer,
+          retailerClass: item.retailerClass,
+          retailerUrl: item.retailerUrl,
+          sourceLook: item.influencerName ? `${item.influencerName}'s Wardrobe` : item.categoryGroup
+        })
+      });
+      userData = res.wardrobe;
+      renderShopCatalog();
+      renderMyWardrobe();
+      showToast(
+        res.added
+          ? `🎒 Saved "${item.name}" to your wardrobe!`
+          : "This piece is already in your wardrobe."
+      );
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  window.openRedirectForCatalogItem = function (itemId) {
+    const item = CATALOG_ITEMS.find((i) => i.id === itemId);
+    if (!item) return;
+    openRedirectModal(item.retailer, item.name, item.price, item.retailerUrl);
+  };
+
+  // ==========================================
+  // 9. NAVIGATION, FILTERS & EVENTS
   // ==========================================
   window.applyStyleFilter = function (styleId) {
     activeFilter = styleId || "all";
@@ -1068,7 +1687,11 @@
     activeTab = tabName;
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabName);
+      if (btn.classList.contains("dept-quick-tab")) {
+        btn.classList.toggle("active", tabName === "shop" && shopFilters.department === btn.dataset.dept);
+      } else {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      }
     });
     document.querySelectorAll(".mobile-nav-item").forEach((item) => {
       item.classList.toggle("active", item.dataset.tab === tabName);
@@ -1076,6 +1699,7 @@
 
     const panes = {
       discover: "paneDiscover",
+      shop: "paneShop",
       sections: "paneSections",
       influencers: "paneInfluencers",
       "influencer-detail": "paneInfluencerDetail",
@@ -1090,6 +1714,10 @@
     const chipsBar = document.getElementById("filterChipsContainer");
     if (chipsBar) {
       chipsBar.style.display = tabName === "discover" ? "block" : "none";
+    }
+
+    if (tabName === "shop") {
+      renderShopCatalog();
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1121,14 +1749,53 @@
     searchInput?.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       if (clearBtn) clearBtn.style.display = searchQuery ? "block" : "none";
-      if (activeTab !== "discover") switchTab("discover");
-      renderLooksGrid();
+      if (activeTab === "shop") {
+        renderShopCatalog();
+      } else {
+        if (activeTab !== "discover") switchTab("discover");
+        renderLooksGrid();
+      }
     });
     clearBtn?.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
       searchQuery = "";
       clearBtn.style.display = "none";
-      renderLooksGrid();
+      if (activeTab === "shop") {
+        renderShopCatalog();
+      } else {
+        renderLooksGrid();
+      }
+    });
+
+    // Categories Mega-Menu Trigger & Outside Click Close
+    const megaWrapper = document.getElementById("categoriesMegaWrapper");
+    const megaBtn = document.getElementById("categoriesMenuBtn");
+    megaBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMegaMenu();
+    });
+    megaWrapper?.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 920) toggleMegaMenu(true);
+    });
+    megaWrapper?.addEventListener("mouseleave", () => {
+      if (window.innerWidth > 920) toggleMegaMenu(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (megaWrapper && !megaWrapper.contains(e.target)) {
+        toggleMegaMenu(false);
+      }
+    });
+
+    // Shop Catalog Toolbar & Mobile Filter Drawer
+    document.getElementById("clearShopFiltersBtn")?.addEventListener("click", () => {
+      clearAllShopFilters();
+    });
+    document.getElementById("shopSortSelect")?.addEventListener("change", (e) => {
+      shopFilters.sort = e.target.value;
+      renderShopCatalog();
+    });
+    document.getElementById("toggleMobileFiltersBtn")?.addEventListener("click", () => {
+      document.getElementById("shopFiltersSidebar")?.classList.toggle("mobile-open");
     });
 
     document.querySelectorAll(".quick-tag-pill").forEach((pill) => {
@@ -1154,7 +1821,13 @@
     });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("dept-quick-tab")) {
+          openShopDepartment(btn.dataset.dept);
+        } else {
+          switchTab(btn.dataset.tab);
+        }
+      });
     });
     document.querySelectorAll(".mobile-nav-item").forEach((item) => {
       item.addEventListener("click", () => switchTab(item.dataset.tab));
@@ -1262,6 +1935,7 @@
       const payload = {
         name: document.getElementById("csItemName").value,
         brand: document.getElementById("csBrand").value,
+        department: document.getElementById("csDepartment")?.value || "women",
         category: document.getElementById("csCategory").value,
         retailer: document.getElementById("csRetailer").value,
         price: Number(document.getElementById("csPrice").value),

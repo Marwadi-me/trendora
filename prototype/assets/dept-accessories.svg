@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf6f1"/>
+      <stop offset="100%" stop-color="#f0e5d8"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0b0b0b" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <ellipse cx="200" cy="435" rx="110" ry="16" fill="#0b0b0b" opacity="0.06"/>
+  
+    <g filter="url(#shadow)">
+      <!-- Luxury Watch -->
+      <rect x="108" y="110" width="54" height="230" rx="10" fill="#5c3a21"/>
+      <circle cx="135" cy="225" r="46" fill="#e5e7eb" stroke="#9ca3af" stroke-width="4"/>
+      <circle cx="135" cy="225" r="38" fill="#ffffff"/>
+      <line x1="135" y1="225" x2="135" y2="200" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="135" y1="225" x2="154" y2="236" stroke="#0b0b0b" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Sunglasses -->
+      <rect x="208" y="148" width="60" height="44" rx="14" fill="#1f2937" stroke="#b45309" stroke-width="5"/>
+      <rect x="280" y="148" width="60" height="44" rx="14" fill="#1f2937" stroke="#b45309" stroke-width="5"/>
+      <line x1="268" y1="164" x2="280" y2="164" stroke="#b45309" stroke-width="5"/>
+      <!-- Structured Leather Bag -->
+      <path d="M236 246 C236 218 308 218 308 246" fill="none" stroke="#78350f" stroke-width="10"/>
+      <rect x="210" y="246" width="124" height="114" rx="14" fill="#92400e"/>
+      <path d="M210 278 L272 302 L334 278" fill="none" stroke="#78350f" stroke-width="3"/>
+      <circle cx="272" cy="302" r="7" fill="#e2c275"/>
+    </g>
+  
+</svg>

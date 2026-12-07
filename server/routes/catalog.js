@@ -1,6 +1,6 @@
 const express = require("express");
 const crypto = require("crypto");
-const { STYLE_SECTIONS } = require("../../prototype/data");
+const { STYLE_SECTIONS, DEPARTMENTS } = require("../../prototype/data");
 
 const RETAILER_META = {
   AJIO: { cls: "badge-ajio", url: "https://www.ajio.com" },
@@ -78,6 +78,10 @@ function mapWardrobeItemRow(row) {
     id: row.id,
     influencerId: row.influencer_id,
     category: row.category,
+    department: row.department || "women",
+    secondaryDepartment: row.secondary_department || "",
+    categoryGroup: row.category_group || row.category,
+    productType: row.product_type || row.category,
     name: row.name,
     brand: row.brand,
     retailer: row.retailer,
@@ -94,11 +98,151 @@ function mapWardrobeItemRow(row) {
   };
 }
 
+function mapCatalogRow(row) {
+  const oldPrice = row.old_price || row.price;
+  const discountPct =
+    row.discount_pct ||
+    (oldPrice > row.price ? Math.round(((oldPrice - row.price) / oldPrice) * 100) : 0);
+  return {
+    id: row.id,
+    source: "catalog",
+    department: row.department,
+    secondaryDepartment: row.secondary_department || "",
+    categoryGroup: row.category_group,
+    productType: row.product_type,
+    name: row.name,
+    brand: row.brand,
+    retailer: row.retailer,
+    retailerClass: row.retailer_class,
+    retailerUrl: row.retailer_url,
+    price: row.price,
+    oldPrice,
+    discountPct,
+    badge: row.badge || "",
+    rating: row.rating || 4.4,
+    ratingCount: row.rating_count || 18,
+    color: row.color || "Classic",
+    sizeNote: row.size_note || "Standard Fit",
+    styleSection: row.style_section || "modern-classy",
+    thumb: row.thumb,
+    influencerId: null,
+    influencerHandle: null,
+    influencerName: null
+  };
+}
+
 function createCatalogRouter(db, { authenticateOptional, requireAuth, requireRole }) {
   const router = express.Router();
 
   router.get("/sections", (_req, res) => {
     res.json({ sections: STYLE_SECTIONS });
+  });
+
+  router.get("/departments", (_req, res) => {
+    res.json({ departments: DEPARTMENTS });
+  });
+
+  router.get("/catalog/items", (req, res) => {
+    const department = String(req.query.department || "all").trim().toLowerCase();
+    const category = String(req.query.category || "").trim().toLowerCase();
+    const productType = String(req.query.productType || "").trim().toLowerCase();
+    const brand = String(req.query.brand || "").trim().toLowerCase();
+    const retailer = String(req.query.retailer || "").trim().toLowerCase();
+    const style = String(req.query.style || "").trim().toLowerCase();
+    const q = String(req.query.q || "").trim().toLowerCase();
+    const minPrice = Number(req.query.minPrice || 0);
+    const maxPrice = Number(req.query.maxPrice || 0);
+    const sort = String(req.query.sort || "featured").trim().toLowerCase();
+
+    const catalogRows = db.prepare("SELECT * FROM catalog_items ORDER BY rowid ASC").all();
+    const wardrobeRows = db
+      .prepare(
+        `SELECT w.*, i.handle AS influencer_handle, i.name AS influencer_name
+         FROM wardrobe_items w
+         JOIN influencers i ON i.id = w.influencer_id
+         ORDER BY w.rowid ASC`
+      )
+      .all();
+
+    const combined = [
+      ...catalogRows.map(mapCatalogRow),
+      ...wardrobeRows.map((row) => {
+        const oldPrice = row.old_price || row.price;
+        const discountPct =
+          oldPrice > row.price ? Math.round(((oldPrice - row.price) / oldPrice) * 100) : 0;
+        return {
+          id: row.id,
+          source: "wardrobe",
+          department: row.department || "women",
+          secondaryDepartment: row.secondary_department || "",
+          categoryGroup: row.category_group || row.category,
+          productType: row.product_type || row.category,
+          name: row.name,
+          brand: row.brand,
+          retailer: row.retailer,
+          retailerClass: row.retailer_class,
+          retailerUrl: row.retailer_url,
+          price: row.price,
+          oldPrice,
+          discountPct,
+          badge: row.status || "Creator Worn",
+          rating: 4.7,
+          ratingCount: 24,
+          color: "Curated",
+          sizeNote: row.size_note || "Standard Fit",
+          styleSection: row.style_section || "modern-classy",
+          thumb: row.thumb,
+          influencerId: row.influencer_id,
+          influencerHandle: row.influencer_handle,
+          influencerName: row.influencer_name
+        };
+      })
+    ];
+
+    const filtered = combined.filter((item) => {
+      if (department && department !== "all") {
+        const matchDept =
+          item.department.toLowerCase() === department ||
+          item.secondaryDepartment.toLowerCase() === department;
+        if (!matchDept) return false;
+      }
+      if (category) {
+        if (!item.categoryGroup.toLowerCase().includes(category)) return false;
+      }
+      if (productType) {
+        if (item.productType.toLowerCase() !== productType) return false;
+      }
+      if (brand) {
+        if (!item.brand.toLowerCase().includes(brand)) return false;
+      }
+      if (retailer) {
+        if (!item.retailer.toLowerCase().includes(retailer)) return false;
+      }
+      if (style && style !== "all") {
+        if (item.styleSection.toLowerCase() !== style) return false;
+      }
+      if (Number.isFinite(minPrice) && minPrice > 0 && item.price < minPrice) {
+        return false;
+      }
+      if (Number.isFinite(maxPrice) && maxPrice > 0 && item.price > maxPrice) {
+        return false;
+      }
+      if (q) {
+        const hay = `${item.name} ${item.brand} ${item.productType} ${item.categoryGroup} ${item.retailer} ${item.influencerHandle || ""} ${item.styleSection}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sort === "price-asc") {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (sort === "price-desc") {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (sort === "discount") {
+      filtered.sort((a, b) => b.discountPct - a.discountPct);
+    }
+
+    res.json({ items: filtered });
   });
 
   router.get("/looks", authenticateOptional, (req, res) => {
@@ -259,6 +403,9 @@ function createCatalogRouter(db, { authenticateOptional, requireAuth, requireRol
 
       const {
         category,
+        department,
+        categoryGroup,
+        productType,
         name,
         brand,
         retailer,
@@ -289,14 +436,28 @@ function createCatalogRouter(db, { authenticateOptional, requireAuth, requireRol
       const meta = RETAILER_META[cleanRetailer] || { cls: "", url: "https://www.myntra.com" };
       const itemId = `item-${crypto.randomUUID().slice(0, 8)}`;
 
+      const cleanCat = String(category || "Outerwear").trim();
+      const validDepts = ["men", "women", "kids", "accessories"];
+      const cleanDept = validDepts.includes(String(department || "").toLowerCase())
+        ? String(department).toLowerCase()
+        : cleanCat === "Accessories" || cleanCat === "Bag"
+        ? "accessories"
+        : "women";
+      const cleanCatGroup = String(categoryGroup || cleanCat).trim();
+      const cleanProdType = String(productType || cleanCat).trim();
+
       db.prepare(`
         INSERT INTO wardrobe_items
-          (id, influencer_id, category, name, brand, retailer, retailer_class, retailer_url, price, old_price, status, bought_date, size_note, creator_note, style_section, thumb)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          (id, influencer_id, category, department, secondary_department, category_group, product_type, name, brand, retailer, retailer_class, retailer_url, price, old_price, status, bought_date, size_note, creator_note, style_section, thumb)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         itemId,
         inf.id,
-        String(category || "Outerwear").trim(),
+        cleanCat,
+        cleanDept,
+        "",
+        cleanCatGroup,
+        cleanProdType,
         cleanName,
         cleanBrand,
         cleanRetailer,

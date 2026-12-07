@@ -1,9 +1,68 @@
 const bcrypt = require("bcryptjs");
-const { INFLUENCERS, CREATOR_LOOKS } = require("../prototype/data");
+const { INFLUENCERS, CREATOR_LOOKS, CATALOG_ITEMS } = require("../prototype/data");
+
+function seedCatalogItems(db) {
+  const existingCatalog = db.prepare("SELECT COUNT(*) AS cnt FROM catalog_items").get();
+  if (existingCatalog.cnt > 0) return;
+
+  const insertCatalog = db.prepare(`
+    INSERT INTO catalog_items
+      (id, department, secondary_department, category_group, product_type, name, brand, retailer, retailer_class, retailer_url, price, old_price, discount_pct, badge, rating, rating_count, color, size_note, style_section, thumb)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  for (const item of CATALOG_ITEMS || []) {
+    insertCatalog.run(
+      item.id,
+      item.department,
+      item.secondaryDepartment || "",
+      item.categoryGroup,
+      item.productType,
+      item.name,
+      item.brand,
+      item.retailer,
+      item.retailerClass || "",
+      item.retailerUrl || "https://www.myntra.com",
+      item.price,
+      item.oldPrice || item.price,
+      item.discountPct || 0,
+      item.badge || "",
+      item.rating || 4.4,
+      item.ratingCount || 15,
+      item.color || "Classic",
+      item.sizeNote || "Standard Fit",
+      item.styleSection || "modern-classy",
+      item.thumb || "assets/look-modern-classy-1.jpg"
+    );
+  }
+}
+
+function backfillWardrobeTaxonomy(db) {
+  const updateStmt = db.prepare(`
+    UPDATE wardrobe_items
+    SET department = ?, secondary_department = ?, category_group = ?, product_type = ?
+    WHERE id = ? AND category_group = ''
+  `);
+  for (const inf of INFLUENCERS) {
+    for (const item of inf.wardrobeItems || []) {
+      if (item.categoryGroup) {
+        updateStmt.run(
+          item.department || "women",
+          item.secondaryDepartment || "",
+          item.categoryGroup || "",
+          item.productType || "",
+          item.id
+        );
+      }
+    }
+  }
+}
 
 function seedDatabase(db) {
   const existingUsers = db.prepare("SELECT COUNT(*) AS cnt FROM users").get();
   if (existingUsers.cnt > 0) {
+    seedCatalogItems(db);
+    backfillWardrobeTaxonomy(db);
     return;
   }
 
@@ -128,8 +187,8 @@ function seedDatabase(db) {
     `);
 
     const insertWardrobeItem = db.prepare(`
-      INSERT INTO wardrobe_items (id, influencer_id, category, name, brand, retailer, retailer_class, retailer_url, price, old_price, status, bought_date, size_note, creator_note, style_section, thumb)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO wardrobe_items (id, influencer_id, category, department, secondary_department, category_group, product_type, name, brand, retailer, retailer_class, retailer_url, price, old_price, status, bought_date, size_note, creator_note, style_section, thumb)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     for (const inf of INFLUENCERS) {
@@ -157,6 +216,10 @@ function seedDatabase(db) {
           item.id,
           inf.id,
           item.category,
+          item.department || "women",
+          item.secondaryDepartment || "",
+          item.categoryGroup || "",
+          item.productType || "",
           item.name,
           item.brand,
           item.retailer,
@@ -173,6 +236,8 @@ function seedDatabase(db) {
         );
       }
     }
+
+    seedCatalogItems(db);
 
     const insertLook = db.prepare(`
       INSERT INTO looks (id, influencer_id, title, creator, creator_name, location, aesthetic, aesthetic_label, image, tags, total_price, likes, items)

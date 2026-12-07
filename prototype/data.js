@@ -75,6 +75,125 @@ const STYLE_SECTIONS = [
   }
 ];
 
+const DEPARTMENTS = [
+  {
+    id: "women",
+    label: "Women's Fashion",
+    shortLabel: "Women",
+    eyebrow: "TAILORED CHIC & ETHNIC",
+    subtitle: "Blazers, Dresses, Kurtis & Everyday Luxury",
+    description: "Explore curated womenswear — from modern classy blazers and fluid wide-leg trousers to Indo-fusion kurtis and streetwear.",
+    thumb: "assets/look-modern-classy-2.jpg",
+    groups: [
+      {
+        title: "Tops & Shirts",
+        items: ["Tees & Baby Tees", "Shirts & Blouses", "Knitwear & Sweaters", "Blazers & Jackets", "Overcoats & Trenches"]
+      },
+      {
+        title: "Dresses & Bottoms",
+        items: ["Dresses", "Wide-Leg Trousers", "Skirts", "Flared & Baggy Jeans", "Parachute Cargos"]
+      },
+      {
+        title: "Indian & Indo-Fusion",
+        items: ["Kurtis & Kurta Sets", "Ethnic Co-ords", "Festive Layering"]
+      },
+      {
+        title: "Footwear",
+        items: ["Pumps & Heels", "Penny Loafers", "Court & Street Sneakers", "Combat Boots"]
+      },
+      {
+        title: "Bags & Jewellery",
+        items: ["Top-Handle Satchels", "Crossbody Slings", "Retro Sunglasses", "Statement Jewellery"]
+      }
+    ]
+  },
+  {
+    id: "men",
+    label: "Men's Fashion",
+    shortLabel: "Men",
+    eyebrow: "CASUAL & SARTORIAL",
+    subtitle: "T-Shirts, Polos, Blazers, Chinos & Footwear",
+    description: "Shop men's casual wear T-shirts & polos, heritage tweed tailoring, relaxed linen shirts, pleated trousers, and crafted footwear.",
+    thumb: "assets/prod-men-polo-navy.svg",
+    groups: [
+      {
+        title: "Tops",
+        items: ["T-shirts", "Polo T-Shirts", "Shirts", "Sweaters & Roll-Necks", "Sweatshirts & Hoodies", "Blazers & Suits", "Jackets"]
+      },
+      {
+        title: "Bottoms",
+        items: ["Jeans", "Chinos", "Pleated Trousers", "Shorts", "Joggers & Cargos"]
+      },
+      {
+        title: "Ethnic & Indo-Fusion",
+        items: ["Bandhgala Jackets", "Mandarin Kurtas", "Festive Sets"]
+      },
+      {
+        title: "Footwear",
+        items: ["Sneakers", "Chelsea Boots", "Loafers & Brogues", "Monk-Strap Shoes"]
+      },
+      {
+        title: "Men's Accessories",
+        items: ["Dress Watches", "Leather Folios & Satchels", "Belts & Ties", "Sunglasses"]
+      }
+    ]
+  },
+  {
+    id: "kids",
+    label: "Kid's Fashion",
+    shortLabel: "Kids",
+    eyebrow: "JUNIOR WARDROBE",
+    subtitle: "Boys Polos, Girls Dresses, Co-ords & Sneakers",
+    description: "Play-ready cotton polos, graphic tees, floral dresses, ethnic kurta sets, and durable sneakers for boys and girls.",
+    thumb: "assets/dept-kids-fashion.svg",
+    groups: [
+      {
+        title: "Boys Clothing",
+        items: ["Boys T-Shirts & Polos", "Boys Casual Shirts", "Boys Sweatshirts & Jackets", "Boys Jeans & Joggers", "Boys Ethnic Kurtas"]
+      },
+      {
+        title: "Girls Clothing",
+        items: ["Girls Dresses & Frocks", "Girls Tops & Tees", "Girls Co-ord Sets", "Girls Festive Sets"]
+      },
+      {
+        title: "Kids Footwear",
+        items: ["Kids Sneakers", "Kids Casual Shoes", "Sandals & Slip-Ons"]
+      },
+      {
+        title: "Kids Essentials",
+        items: ["School & Day Backpacks", "Caps & Bucket Hats"]
+      }
+    ]
+  },
+  {
+    id: "accessories",
+    label: "Accessories",
+    shortLabel: "Accessories",
+    eyebrow: "FINISHING TOUCHES",
+    subtitle: "Watches, Bags, Sunglasses, Belts & Jewellery",
+    description: "Elevate every outfit with minimalist dress watches, full-grain leather bags, retro eyewear, belts, and statement jewellery.",
+    thumb: "assets/dept-accessories.svg",
+    groups: [
+      {
+        title: "Watches",
+        items: ["Minimalist Dress Watches", "Chronograph & Analog", "Smartwatches"]
+      },
+      {
+        title: "Bags & Wallets",
+        items: ["Leather Folios & Satchels", "Tote & Shoulder Bags", "Crossbody Slings", "Backpacks", "Cardholders & Wallets"]
+      },
+      {
+        title: "Fashion Accessories",
+        items: ["Sunglasses", "Full-Grain Belts", "Caps & Hats", "Ties & Pocket Squares"]
+      },
+      {
+        title: "Jewellery",
+        items: ["Gold Hoops & Studs", "Layered Chains", "Cufflinks & Pins"]
+      }
+    ]
+  }
+];
+
 const INFLUENCERS = [
   {
     id: "inf-aarav",
@@ -1519,17 +1638,617 @@ const CREATOR_LOOKS = [
   }
 ];
 
+const WARDROBE_ITEM_TAXONOMY = {
+  "inf-aarav-1": { department: "men", categoryGroup: "Tops", productType: "Blazers & Suits" },
+  "inf-aarav-2": { department: "men", categoryGroup: "Tops", productType: "Sweaters & Roll-Necks" },
+  "inf-aarav-3": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
+  "inf-aarav-4": { department: "men", categoryGroup: "Footwear", productType: "Chelsea Boots" },
+  "inf-aarav-5": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Watches", productType: "Minimalist Dress Watches" },
+  "inf-aarav-6": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Bags & Wallets", productType: "Leather Folios & Satchels" },
+
+  "inf-meera-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Blazers & Jackets" },
+  "inf-meera-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Wide-Leg Trousers" },
+  "inf-meera-3": { department: "women", categoryGroup: "Tops & Shirts", productType: "Tees & Baby Tees" },
+  "inf-meera-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Bags & Wallets", productType: "Top-Handle Satchels" },
+  "inf-meera-5": { department: "women", categoryGroup: "Footwear", productType: "Pumps & Heels" },
+
+  "inf-vikram-1": { department: "men", categoryGroup: "Tops", productType: "Jackets" },
+  "inf-vikram-2": { department: "men", categoryGroup: "Tops", productType: "Sweaters & Roll-Necks" },
+  "inf-vikram-3": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
+  "inf-vikram-4": { department: "accessories", secondaryDepartment: "men", categoryGroup: "Bags & Wallets", productType: "Leather Folios & Satchels" },
+  "inf-vikram-5": { department: "men", categoryGroup: "Footwear", productType: "Loafers & Brogues" },
+
+  "inf-nandini-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Overcoats & Trenches" },
+  "inf-nandini-2": { department: "women", categoryGroup: "Tops & Shirts", productType: "Shirts & Blouses" },
+  "inf-nandini-3": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Flared & Baggy Jeans" },
+  "inf-nandini-4": { department: "women", categoryGroup: "Footwear", productType: "Penny Loafers" },
+  "inf-nandini-5": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Fashion Accessories", productType: "Sunglasses" },
+
+  "inf-devansh-1": { department: "men", categoryGroup: "Ethnic & Indo-Fusion", productType: "Bandhgala Jackets" },
+  "inf-devansh-2": { department: "men", categoryGroup: "Ethnic & Indo-Fusion", productType: "Mandarin Kurtas" },
+  "inf-devansh-3": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
+  "inf-devansh-4": { department: "men", categoryGroup: "Footwear", productType: "Monk-Strap Shoes" },
+
+  "inf-ira-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Overcoats & Trenches" },
+  "inf-ira-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Wide-Leg Trousers" },
+  "inf-ira-3": { department: "women", categoryGroup: "Footwear", productType: "Court & Street Sneakers" },
+  "inf-ira-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Fashion Accessories", productType: "Sunglasses" },
+
+  "inf-rohan-1": { department: "men", categoryGroup: "Tops", productType: "Shirts" },
+  "inf-rohan-2": { department: "men", categoryGroup: "Bottoms", productType: "Pleated Trousers" },
+  "inf-rohan-3": { department: "men", categoryGroup: "Footwear", productType: "Loafers & Brogues" },
+
+  "inf-kavya-1": { department: "women", categoryGroup: "Tops & Shirts", productType: "Tees & Baby Tees" },
+  "inf-kavya-2": { department: "women", categoryGroup: "Dresses & Bottoms", productType: "Parachute Cargos" },
+  "inf-kavya-3": { department: "women", categoryGroup: "Footwear", productType: "Court & Street Sneakers" },
+  "inf-kavya-4": { department: "accessories", secondaryDepartment: "women", categoryGroup: "Bags & Wallets", productType: "Crossbody Slings" }
+};
+
+for (const inf of INFLUENCERS) {
+  for (const item of inf.wardrobeItems || []) {
+    const tax = WARDROBE_ITEM_TAXONOMY[item.id];
+    if (tax) {
+      item.department = tax.department;
+      item.secondaryDepartment = tax.secondaryDepartment || "";
+      item.categoryGroup = tax.categoryGroup;
+      item.productType = tax.productType;
+    }
+  }
+}
+
+const CATALOG_ITEMS = [
+  // MEN'S FASHION — T-Shirts, Polos, Shirts & Bottoms
+  {
+    id: "cat-men-1",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "Polo T-Shirts",
+    name: "U.S. Polo Assn. Navy Pique Slim Fit Polo T-Shirt",
+    brand: "U.S. Polo Assn.",
+    retailer: "Tata CLiQ Luxury",
+    retailerClass: "badge-tatacliq",
+    retailerUrl: "https://www.tatacliq.com",
+    price: 1199,
+    oldPrice: 2199,
+    discountPct: 45,
+    badge: "Best Seller",
+    rating: 4.5,
+    ratingCount: 42,
+    color: "Navy",
+    sizeNote: "S, M, L, XL · Slim Fit",
+    styleSection: "modern-classy",
+    thumb: "assets/prod-men-polo-navy.svg"
+  },
+  {
+    id: "cat-men-2",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "Polo T-Shirts",
+    name: "Rare Rabbit Grey Mercerized Tipped-Collar Polo",
+    brand: "Rare Rabbit",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 1547,
+    oldPrice: 3499,
+    discountPct: 56,
+    badge: "Creator Pick",
+    rating: 4.4,
+    ratingCount: 28,
+    color: "Grey",
+    sizeNote: "M, L, XL · Regular Fit",
+    styleSection: "old-money",
+    thumb: "assets/prod-men-polo-grey.svg"
+  },
+  {
+    id: "cat-men-3",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "Polo T-Shirts",
+    name: "Monte Carlo Purple & Red Striped Cotton Polo T-Shirt",
+    brand: "Monte Carlo",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 987,
+    oldPrice: 1795,
+    discountPct: 45,
+    badge: "Limited Stock",
+    rating: 4.3,
+    ratingCount: 19,
+    color: "Wine & Navy",
+    sizeNote: "S, M, L, XL · Regular Fit",
+    styleSection: "old-fashion",
+    thumb: "assets/prod-men-polo-striped.svg"
+  },
+  {
+    id: "cat-men-4",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "T-shirts",
+    name: "Jockey Super Combed Cotton Graphic Oversized T-Shirt",
+    brand: "Jockey",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 899,
+    oldPrice: 1199,
+    discountPct: 25,
+    badge: "Plus Size Avail",
+    rating: 4.2,
+    ratingCount: 34,
+    color: "Jet Black",
+    sizeNote: "M, L, XL, XXL · Oversized",
+    styleSection: "streetwear",
+    thumb: "assets/prod-men-tee-black.svg"
+  },
+  {
+    id: "cat-men-5",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "T-shirts",
+    name: "WROGN Mens Earth Brown Slim Printed Cotton T-Shirt",
+    brand: "WROGN",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 599,
+    oldPrice: 899,
+    discountPct: 33,
+    badge: "New Drop",
+    rating: 4.3,
+    ratingCount: 13,
+    color: "Brown",
+    sizeNote: "S, M, L · Slim Fit",
+    styleSection: "streetwear",
+    thumb: "assets/prod-men-tee-rust.svg"
+  },
+  {
+    id: "cat-men-6",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Tops",
+    productType: "Shirts",
+    name: "Marks & Spencer Pure Supima Oxford Button-Down Shirt",
+    brand: "Marks & Spencer",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 2499,
+    oldPrice: 3499,
+    discountPct: 29,
+    badge: "Essential",
+    rating: 4.6,
+    ratingCount: 51,
+    color: "Sand Beige",
+    sizeNote: "38, 40, 42 · Tailored",
+    styleSection: "old-money",
+    thumb: "assets/look4.jpg"
+  },
+  {
+    id: "cat-men-7",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Bottoms",
+    productType: "Jeans",
+    name: "Levi's 511 Vintage Wash Relaxed Tapered Denim",
+    brand: "Levi's",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 2399,
+    oldPrice: 3799,
+    discountPct: 37,
+    badge: "Iconic Fit",
+    rating: 4.5,
+    ratingCount: 64,
+    color: "Light Indigo",
+    sizeNote: "30, 32, 34, 36 · Tapered",
+    styleSection: "baggy-denim",
+    thumb: "assets/look2.jpg"
+  },
+  {
+    id: "cat-men-8",
+    department: "men",
+    secondaryDepartment: "",
+    categoryGroup: "Bottoms",
+    productType: "Chinos",
+    name: "H&M Relaxed Stretch Cotton Chino Trousers",
+    brand: "H&M",
+    retailer: "H&M",
+    retailerClass: "badge-hm",
+    retailerUrl: "https://www2.hm.com/en_in",
+    price: 1699,
+    oldPrice: 2299,
+    discountPct: 26,
+    badge: "Verified Fit",
+    rating: 4.3,
+    ratingCount: 22,
+    color: "Charcoal",
+    sizeNote: "30, 32, 34 · Relaxed",
+    styleSection: "minimalist",
+    thumb: "assets/look-modern-classy-1.jpg"
+  },
+
+  // WOMEN'S FASHION — Dresses, Indianwear, Tops & Denim
+  {
+    id: "cat-women-1",
+    department: "women",
+    secondaryDepartment: "",
+    categoryGroup: "Dresses & Bottoms",
+    productType: "Dresses",
+    name: "Mango Navy Belted Pleated Midi Wrap Dress",
+    brand: "Mango",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 3990,
+    oldPrice: 5490,
+    discountPct: 27,
+    badge: "Editor's Pick",
+    rating: 4.6,
+    ratingCount: 37,
+    color: "Midnight Navy",
+    sizeNote: "XS, S, M, L · Belted Waist",
+    styleSection: "modern-classy",
+    thumb: "assets/prod-women-dress.svg"
+  },
+  {
+    id: "cat-women-2",
+    department: "women",
+    secondaryDepartment: "",
+    categoryGroup: "Indian & Indo-Fusion",
+    productType: "Kurtis & Kurta Sets",
+    name: "Fabindia Ruby Chanderi Silk Embroidered Kurta",
+    brand: "Fabindia",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 2899,
+    oldPrice: 3999,
+    discountPct: 28,
+    badge: "Festive Edit",
+    rating: 4.7,
+    ratingCount: 44,
+    color: "Ruby Maroon",
+    sizeNote: "S, M, L, XL · Straight Cut",
+    styleSection: "indo-fusion",
+    thumb: "assets/prod-women-kurta.svg"
+  },
+  {
+    id: "cat-women-3",
+    department: "women",
+    secondaryDepartment: "",
+    categoryGroup: "Tops & Shirts",
+    productType: "Tees & Baby Tees",
+    name: "Bonkers Corner Y2K Ribbed Fitted Baby Tee",
+    brand: "Bonkers Corner",
+    retailer: "Bonkers Corner",
+    retailerClass: "badge-bonkers",
+    retailerUrl: "https://www.bonkerscorner.com",
+    price: 699,
+    oldPrice: 999,
+    discountPct: 30,
+    badge: "Trending",
+    rating: 4.4,
+    ratingCount: 29,
+    color: "White",
+    sizeNote: "XS, S, M · Cropped Fit",
+    styleSection: "y2k",
+    thumb: "assets/look5.jpg"
+  },
+  {
+    id: "cat-women-4",
+    department: "women",
+    secondaryDepartment: "",
+    categoryGroup: "Dresses & Bottoms",
+    productType: "Skirts",
+    name: "H&M Divided Pleated Charcoal Night-Out Mini Skirt",
+    brand: "H&M",
+    retailer: "H&M",
+    retailerClass: "badge-hm",
+    retailerUrl: "https://www2.hm.com/en_in",
+    price: 1299,
+    oldPrice: 1799,
+    discountPct: 28,
+    badge: "Night Out",
+    rating: 4.3,
+    ratingCount: 21,
+    color: "Charcoal",
+    sizeNote: "XS, S, M · High Rise",
+    styleSection: "party-night",
+    thumb: "assets/look3.jpg"
+  },
+
+  // KID'S FASHION — Boys, Girls, Footwear & Essentials
+  {
+    id: "cat-kids-1",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Boys Clothing",
+    productType: "Boys T-Shirts & Polos",
+    name: "Allen Solly Junior Striped Pure Cotton Collar Polo",
+    brand: "Allen Solly Junior",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 749,
+    oldPrice: 1199,
+    discountPct: 38,
+    badge: "100% Cotton",
+    rating: 4.6,
+    ratingCount: 31,
+    color: "Sky Blue",
+    sizeNote: "4-5Y, 6-7Y, 8-9Y, 10-12Y",
+    styleSection: "modern-classy",
+    thumb: "assets/prod-kids-boy-polo.svg"
+  },
+  {
+    id: "cat-kids-2",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Boys Clothing",
+    productType: "Boys Sweatshirts & Jackets",
+    name: "H&M Kids Colorblock Striped Knit Sweater & Denim Set",
+    brand: "H&M Kids",
+    retailer: "H&M",
+    retailerClass: "badge-hm",
+    retailerUrl: "https://www2.hm.com/en_in",
+    price: 1499,
+    oldPrice: 1999,
+    discountPct: 25,
+    badge: "New Season",
+    rating: 4.7,
+    ratingCount: 24,
+    color: "Cobalt & Mustard",
+    sizeNote: "4-6Y, 6-8Y, 8-10Y",
+    styleSection: "streetwear",
+    thumb: "assets/dept-kids-fashion.svg"
+  },
+  {
+    id: "cat-kids-3",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Girls Clothing",
+    productType: "Girls Dresses & Frocks",
+    name: "Marks & Spencer Kids Floral Smocked Cotton Fit & Flare Dress",
+    brand: "Marks & Spencer",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 1299,
+    oldPrice: 1899,
+    discountPct: 32,
+    badge: "Soft Cotton",
+    rating: 4.8,
+    ratingCount: 39,
+    color: "Blush Rose",
+    sizeNote: "3-4Y, 5-6Y, 7-8Y, 9-10Y",
+    styleSection: "old-money",
+    thumb: "assets/prod-kids-girl-dress.svg"
+  },
+  {
+    id: "cat-kids-4",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Girls Clothing",
+    productType: "Girls Co-ord Sets",
+    name: "Zara Kids Pastel Cardigan & Pleated Skirt Two-Piece Set",
+    brand: "Zara Kids",
+    retailer: "Zara",
+    retailerClass: "badge-zara",
+    retailerUrl: "https://www.zara.com/in",
+    price: 1890,
+    oldPrice: 2490,
+    discountPct: 24,
+    badge: "Bestseller",
+    rating: 4.5,
+    ratingCount: 18,
+    color: "Rose & Slate",
+    sizeNote: "5Y, 7Y, 9Y, 11Y",
+    styleSection: "modern-classy",
+    thumb: "assets/dept-kids-fashion.svg"
+  },
+  {
+    id: "cat-kids-5",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Boys Clothing",
+    productType: "Boys Ethnic Kurtas",
+    name: "Fabindia Junior Boys Mandarin Collar Cotton Kurta",
+    brand: "Fabindia",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 1099,
+    oldPrice: 1499,
+    discountPct: 27,
+    badge: "Festive Kids",
+    rating: 4.6,
+    ratingCount: 15,
+    color: "Royal Crimson",
+    sizeNote: "4-5Y, 6-7Y, 8-9Y",
+    styleSection: "indo-fusion",
+    thumb: "assets/prod-women-kurta.svg"
+  },
+  {
+    id: "cat-kids-6",
+    department: "kids",
+    secondaryDepartment: "",
+    categoryGroup: "Kids Footwear",
+    productType: "Kids Sneakers",
+    name: "Puma Kids Easy-Strap Cushioned Court Sneakers",
+    brand: "Puma Kids",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 1599,
+    oldPrice: 2499,
+    discountPct: 36,
+    badge: "Play-Ready",
+    rating: 4.5,
+    ratingCount: 27,
+    color: "White & Coral",
+    sizeNote: "UK 10K - UK 3",
+    styleSection: "streetwear",
+    thumb: "assets/prod-kids-sneakers.svg"
+  },
+  {
+    id: "cat-kids-7",
+    department: "kids",
+    secondaryDepartment: "accessories",
+    categoryGroup: "Kids Essentials",
+    productType: "School & Day Backpacks",
+    name: "H&M Kids Water-Resistant Teal Explorer Backpack",
+    brand: "H&M Kids",
+    retailer: "H&M",
+    retailerClass: "badge-hm",
+    retailerUrl: "https://www2.hm.com/en_in",
+    price: 999,
+    oldPrice: 1399,
+    discountPct: 29,
+    badge: "Lightweight",
+    rating: 4.4,
+    ratingCount: 16,
+    color: "Teal",
+    sizeNote: "12L · Padded Straps",
+    styleSection: "minimalist",
+    thumb: "assets/prod-kids-backpack.svg"
+  },
+
+  // ACCESSORIES — Watches, Bags, Belts, Sunglasses & Jewellery
+  {
+    id: "cat-acc-1",
+    department: "accessories",
+    secondaryDepartment: "men",
+    categoryGroup: "Watches",
+    productType: "Chronograph & Analog",
+    name: "Fossil Neutra Minimalist Black Dial Analog Watch (42mm)",
+    brand: "Fossil",
+    retailer: "Tata CLiQ Luxury",
+    retailerClass: "badge-tatacliq",
+    retailerUrl: "https://www.tatacliq.com",
+    price: 7495,
+    oldPrice: 10995,
+    discountPct: 32,
+    badge: "Verified Authentic",
+    rating: 4.7,
+    ratingCount: 56,
+    color: "Matte Black & Gold",
+    sizeNote: "42mm · 5 ATM Water Resist",
+    styleSection: "modern-classy",
+    thumb: "assets/prod-acc-watch.svg"
+  },
+  {
+    id: "cat-acc-2",
+    department: "accessories",
+    secondaryDepartment: "men",
+    categoryGroup: "Fashion Accessories",
+    productType: "Full-Grain Belts",
+    name: "Da Milano Reversible Full-Grain Italian Leather Belt",
+    brand: "Da Milano",
+    retailer: "AJIO",
+    retailerClass: "badge-ajio",
+    retailerUrl: "https://www.ajio.com",
+    price: 2499,
+    oldPrice: 3499,
+    discountPct: 29,
+    badge: "Pure Leather",
+    rating: 4.6,
+    ratingCount: 23,
+    color: "Cognac / Black",
+    sizeNote: "30 - 38 Waist · Brushed Buckle",
+    styleSection: "old-money",
+    thumb: "assets/prod-acc-belt.svg"
+  },
+  {
+    id: "cat-acc-3",
+    department: "accessories",
+    secondaryDepartment: "women",
+    categoryGroup: "Jewellery",
+    productType: "Gold Hoops & Studs",
+    name: "Joker & Witch 18K Gold-Plated Layered Chain & Hoops Set",
+    brand: "Joker & Witch",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 899,
+    oldPrice: 1999,
+    discountPct: 55,
+    badge: "Bestseller",
+    rating: 4.4,
+    ratingCount: 48,
+    color: "Warm Gold",
+    sizeNote: "Anti-Tarnish Finish",
+    styleSection: "modern-classy",
+    thumb: "assets/prod-acc-jewellery.svg"
+  },
+  {
+    id: "cat-acc-4",
+    department: "accessories",
+    secondaryDepartment: "women",
+    categoryGroup: "Bags & Wallets",
+    productType: "Tote & Shoulder Bags",
+    name: "Miraggio Structured Espresso Work Tote & Watch Gift Set",
+    brand: "Miraggio",
+    retailer: "Myntra",
+    retailerClass: "badge-myntra",
+    retailerUrl: "https://www.myntra.com",
+    price: 3299,
+    oldPrice: 4999,
+    discountPct: 34,
+    badge: "Curated Set",
+    rating: 4.6,
+    ratingCount: 33,
+    color: "Espresso & Gold",
+    sizeNote: "Fits 14-inch Laptop",
+    styleSection: "old-money",
+    thumb: "assets/dept-accessories.svg"
+  },
+  {
+    id: "cat-acc-5",
+    department: "accessories",
+    secondaryDepartment: "men",
+    categoryGroup: "Bags & Wallets",
+    productType: "Backpacks",
+    name: "Nappa Dori Explorer Water-Resistant Everyday Backpack",
+    brand: "Nappa Dori",
+    retailer: "Tata CLiQ Luxury",
+    retailerClass: "badge-tatacliq",
+    retailerUrl: "https://luxury.tatacliq.com",
+    price: 5400,
+    oldPrice: 6800,
+    discountPct: 21,
+    badge: "Heritage Craft",
+    rating: 4.8,
+    ratingCount: 29,
+    color: "Forest Teal",
+    sizeNote: "18L · Padded Laptop Sleeve",
+    styleSection: "old-fashion",
+    thumb: "assets/prod-kids-backpack.svg"
+  }
+];
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     STYLE_SECTIONS,
+    DEPARTMENTS,
     INFLUENCERS,
-    CREATOR_LOOKS
+    CREATOR_LOOKS,
+    CATALOG_ITEMS
   };
 }
 if (typeof window !== "undefined") {
   window.TRENDORA_DATA = {
     STYLE_SECTIONS,
+    DEPARTMENTS,
     INFLUENCERS,
-    CREATOR_LOOKS
+    CREATOR_LOOKS,
+    CATALOG_ITEMS
   };
 }

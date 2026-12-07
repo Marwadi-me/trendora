@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f5f3"/>
+      <stop offset="100%" stop-color="#eae6df"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0b0b0b" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <ellipse cx="200" cy="435" rx="110" ry="16" fill="#0b0b0b" opacity="0.06"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="164" y="75" width="72" height="350" rx="12" fill="#27272a"/>
+      <rect x="170" y="85" width="60" height="330" rx="8" fill="#3f3f46"/>
+      <circle cx="200" cy="250" r="78" fill="#d4d4d8" stroke="#a1a1aa" stroke-width="5"/>
+      <circle cx="200" cy="250" r="66" fill="#0b0b0b"/>
+      <line x1="200" y1="194" x2="200" y2="204" stroke="#e2c275" stroke-width="3"/>
+      <line x1="200" y1="296" x2="200" y2="306" stroke="#e2c275" stroke-width="3"/>
+      <line x1="144" y1="250" x2="154" y2="250" stroke="#e2c275" stroke-width="3"/>
+      <line x1="246" y1="250" x2="256" y2="250" stroke="#e2c275" stroke-width="3"/>
+      <line x1="200" y1="250" x2="200" y2="208" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="200" y1="250" x2="232" y2="266" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="200" cy="250" r="5" fill="#e2c275"/>
+      <rect x="278" y="240" width="12" height="20" rx="3" fill="#a1a1aa"/>
+    </g>
+  
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9f4ef"/>
+      <stop offset="100%" stop-color="#efe5db"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0b0b0b" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <ellipse cx="200" cy="435" rx="110" ry="16" fill="#0b0b0b" opacity="0.06"/>
+  
+    <g filter="url(#shadow)">
+      <path d="M136 108 L168 94 C180 114 220 114 232 94 L264 108 L324 156 L294 216 L262 194 L262 396 L138 396 L138 194 L106 216 L76 156 Z" fill="#7c3f2c"/>
+      <path d="M168 94 C180 118 220 118 232 94" fill="none" stroke="#5c2d1f" stroke-width="8"/>
+      <path d="M165 182 Q200 162 235 182 Q200 218 165 182 Z" fill="#f6e7da" opacity="0.22"/>
+      <rect x="172" y="176" width="56" height="56" rx="28" fill="none" stroke="#f6e7da" stroke-width="2" opacity="0.55"/>
+    </g>
+  
+</svg>

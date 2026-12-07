@@ -38,6 +38,30 @@ test("TRENDORA Full-Stack Auth, RBAC Authorization & Wardrobe Persistence", asyn
   const infJson = await infRes.json();
   assert.equal(infJson.influencers.length, 8);
 
+  // 1b. Departments & Catalog Items (Men, Women, Kids, Accessories)
+  const deptRes = await fetch(`${baseUrl}/api/departments`);
+  assert.equal(deptRes.status, 200);
+  const deptJson = await deptRes.json();
+  assert.deepEqual(
+    deptJson.departments.map((d) => d.id),
+    ["women", "men", "kids", "accessories"]
+  );
+
+  for (const dept of ["men", "women", "kids", "accessories"]) {
+    const catRes = await fetch(`${baseUrl}/api/catalog/items?department=${dept}`);
+    assert.equal(catRes.status, 200);
+    const catJson = await catRes.json();
+    assert.ok(catJson.items.length >= 4, `Expected >=4 items for department ${dept}`);
+  }
+
+  const poloRes = await fetch(
+    `${baseUrl}/api/catalog/items?department=men&category=Tops&productType=${encodeURIComponent("Polo T-Shirts")}&sort=price-asc`
+  );
+  assert.equal(poloRes.status, 200);
+  const poloJson = await poloRes.json();
+  assert.ok(poloJson.items.length >= 3);
+  assert.ok(poloJson.items[0].price <= poloJson.items[1].price);
+
   // 2. Unauthenticated access to protected routes must return 401
   const unauthMe = await fetch(`${baseUrl}/api/auth/me`);
   assert.equal(unauthMe.status, 401);
