@@ -2654,30 +2654,25 @@ a { color: inherit; }
 }
 
 .catalog-card-body {
-  padding: 12px 13px 14px;
+  padding: 10px 12px 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   flex: 1;
 }
 
-.catalog-brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.catalog-brand-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink);
+.catalog-retailer-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
 }
 
 .catalog-product-title {
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--ink);
   line-height: 1.38;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2694,21 +2689,21 @@ a { color: inherit; }
 }
 
 .catalog-price-now {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .catalog-price-old {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--text-dim);
   text-decoration: line-through;
 }
 
 .catalog-discount-off {
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: #059669;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2563eb;
 }
 
 .catalog-meta-row {
@@ -2716,21 +2711,49 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   color: var(--text-dim);
 }
 
-.catalog-rating-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  background: #f0fdf4;
-  color: #166534;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
+.catalog-shop-text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.catalog-shop-text-link:hover {
+  color: var(--accent-coral);
+  text-decoration: underline;
+}
+
+.btn-copy-trendlink {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #e14d2a;
+  border: 1px solid #e14d2a;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-copy-trendlink:hover {
+  background: #fff5f2;
 }
 
 .catalog-meta-row > span:last-child,

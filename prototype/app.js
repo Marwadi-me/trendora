@@ -111,6 +111,18 @@
     renderInfluencersDirectory();
     renderMyWardrobe();
 
+    const sharedItem = new URLSearchParams(window.location.search).get("item");
+    if (sharedItem) {
+      const targetItem = CATALOG_ITEMS.find((i) => i.id === sharedItem);
+      if (targetItem) {
+        shopFilters.department = targetItem.department || "all";
+        searchQuery = targetItem.name;
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) searchInput.value = targetItem.name;
+        switchTab("shop");
+      }
+    }
+
     const sharedSlug = new URLSearchParams(window.location.search).get("w");
     if (sharedSlug) {
       const targetHandle = `@${sharedSlug.replace(/^@/, "").toLowerCase()}`;
@@ -758,35 +770,35 @@
             ? `<div style="grid-column: 1 / -1; text-align:center; padding:32px; color:var(--text-muted);">No items published in this wardrobe yet.</div>`
             : visibleItems
                 .map(
-                  (item) => `
+                  (item) => {
+                    const disc =
+                      item.oldPrice > item.price
+                        ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100)
+                        : 0;
+                    return `
           <article class="bought-item-card">
-            <div class="bought-item-media">
+            <div class="bought-item-media" onclick="openRedirectForInfluencerItem('${esc(inf.id)}', '${esc(item.id)}')" style="cursor: pointer;">
               <img src="${esc(item.thumb)}" alt="${esc(item.name)}" loading="lazy">
             </div>
-            <div class="bought-item-top">
-              <span class="purchase-status-badge">✓ ${esc(item.status)}</span>
-              <span class="bought-date-text">${esc(item.boughtDate)}</span>
-            </div>
-            <div>
-              <span class="bought-item-cat">${esc(item.category)}</span>
-              <h3 class="bought-item-title">${esc(item.name)}</h3>
-            </div>
-            <div class="bought-item-brand-row">
-              <span class="preview-retailer-badge ${esc(item.retailerClass)}">${esc(item.retailer)}</span>
-              <span>${esc(item.brand)}</span>
-            </div>
-            <div class="bought-size-note">${esc(item.sizeNote)}</div>
+            <div class="catalog-retailer-label">${esc(item.retailer)} · ${esc(item.brand)}</div>
+            <h3 class="bought-item-title">${esc(item.name)}</h3>
             <p class="creator-item-note">“${esc(item.creatorNote)}”</p>
-            <div class="bought-price-row">
-              <span class="bought-price-now">₹${formatINR(item.price)}</span>
-              <span class="bought-price-old">₹${formatINR(item.oldPrice)}</span>
+            <div class="catalog-price-row">
+              ${item.oldPrice > item.price ? `<span class="catalog-price-old">₹${formatINR(item.oldPrice)}</span>` : ""}
+              <span class="catalog-price-now">₹${formatINR(item.price)}</span>
+              ${disc > 0 ? `<span class="catalog-discount-off">${disc}% off</span>` : ""}
             </div>
+            <button type="button" class="btn-copy-trendlink" onclick="copyTrendlink('${esc(item.id)}', '${esc(item.name)}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy Trendlink</span>
+            </button>
             <div class="bought-actions-row">
               <button class="btn-save-piece" onclick="saveInfluencerItemToWardrobe('${esc(inf.id)}', '${esc(item.id)}')">🎒 Save Piece</button>
-              <button class="btn-buy-piece" onclick="openRedirectForInfluencerItem('${esc(inf.id)}', '${esc(item.id)}')">Buy Same →</button>
+              <button class="btn-buy-piece" onclick="openRedirectForInfluencerItem('${esc(inf.id)}', '${esc(item.id)}')">Shop Now →</button>
             </div>
           </article>
-        `
+        `;
+                  }
                 )
                 .join("")
         }
@@ -1602,34 +1614,31 @@
             : 0);
         return `
           <article class="catalog-product-card">
-            <div class="catalog-card-media">
+            <div class="catalog-card-media" onclick="openRedirectForCatalogItem('${esc(item.id)}')" style="cursor: pointer;">
               <img src="${esc(item.thumb)}" alt="${esc(item.name)}" loading="lazy">
-              ${item.badge ? `<span class="catalog-card-badge">${esc(item.badge)}</span>` : ""}
-              <button type="button" class="catalog-save-btn ${isSaved ? "saved" : ""}" onclick="saveCatalogItem('${esc(item.id)}')" title="${isSaved ? "Saved in Wardrobe" : "Save to My Wardrobe"}">
+              <button type="button" class="catalog-save-btn ${isSaved ? "saved" : ""}" onclick="event.stopPropagation(); saveCatalogItem('${esc(item.id)}')" title="${isSaved ? "Saved in Wardrobe" : "Save to My Wardrobe"}">
                 ${isSaved ? "✓" : "♡"}
               </button>
             </div>
             <div class="catalog-card-body">
-              <div class="catalog-brand-row">
-                <span class="catalog-brand-name">${esc(item.brand)}</span>
-                <span class="preview-retailer-badge ${esc(item.retailerClass)}">${esc(item.retailer)}</span>
-              </div>
-              <h3 class="catalog-product-title" title="${esc(item.name)}">${esc(item.name)}</h3>
+              <div class="catalog-retailer-label">${esc(item.retailer)}</div>
+              <h3 class="catalog-product-title" title="${esc(item.name)}">${esc(item.brand)} ${esc(item.name.startsWith(item.brand) ? "" : "· " + item.name)}</h3>
               <div class="catalog-price-row">
-                <span class="catalog-price-now">₹${formatINR(item.price)}</span>
                 ${item.oldPrice > item.price ? `<span class="catalog-price-old">₹${formatINR(item.oldPrice)}</span>` : ""}
+                <span class="catalog-price-now">₹${formatINR(item.price)}</span>
                 ${disc > 0 ? `<span class="catalog-discount-off">${disc}% off</span>` : ""}
               </div>
               <div class="catalog-meta-row">
-                <span class="catalog-rating-pill">${Number(item.rating || 4.5).toFixed(1)} ★ (${item.ratingCount || 18})</span>
                 ${
                   item.influencerHandle
                     ? `<button type="button" class="catalog-creator-link" onclick="openInfluencerWardrobe('${esc(item.influencerId)}')">Worn by ${esc(item.influencerHandle)} ↗</button>`
                     : `<span>${esc(item.productType || item.categoryGroup)}</span>`
                 }
+                <button type="button" class="catalog-shop-text-link" onclick="openRedirectForCatalogItem('${esc(item.id)}')">Shop →</button>
               </div>
-              <button type="button" class="catalog-buy-btn" onclick="openRedirectForCatalogItem('${esc(item.id)}')">
-                Buy on ${esc(item.retailer)} →
+              <button type="button" class="btn-copy-trendlink" onclick="copyTrendlink('${esc(item.id)}', '${esc(item.name)}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>Copy Trendlink</span>
               </button>
             </div>
           </article>
@@ -1637,6 +1646,12 @@
       })
       .join("");
   }
+
+  window.copyTrendlink = function (itemId, itemName) {
+    const shareUrl = `${window.location.origin}/?item=${encodeURIComponent(itemId)}`;
+    navigator.clipboard?.writeText(shareUrl);
+    showToast(`🔗 Copied Trendlink for "${String(itemName || "").slice(0, 32)}"`);
+  };
 
   window.saveCatalogItem = async function (itemId) {
     if (!requireSignedIn("save pieces to your wardrobe")) return;
