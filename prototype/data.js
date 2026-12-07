@@ -442,21 +442,21 @@ const INFLUENCERS = [
         id: "inf-nandini-3",
         category: "Top",
         department: "women",
-        categoryGroup: "Dresses & Bottoms",
-        productType: "Dresses",
-        name: "After-Hours Black Ruched Slip Dress & Shrug",
+        categoryGroup: "Tops & Shirts",
+        productType: "Crop Tops & Co-ords",
+        name: "Mustard Cropped Fleece Hoodie & Jogger Co-ord Set",
         brand: "Bonkers Corner",
         retailer: "Bonkers Corner",
         retailerClass: "badge-bonkers",
         retailerUrl: "https://www.bonkerscorner.com",
-        price: 999,
-        oldPrice: 1599,
+        price: 1199,
+        oldPrice: 1899,
         status: "In Rotation",
         boughtDate: "Bought Oct 2026",
-        sizeNote: "Size S · Stretch Jersey",
-        creatorNote: "Super flattering cut and under ₹1,000 for night-out plans.",
-        styleSection: "party-night",
-        thumb: "assets/women-nightout-slip.jpg"
+        sizeNote: "Size S · Relaxed Fleece",
+        creatorNote: "Bright, cozy street co-ord that stands out in daylight.",
+        styleSection: "streetwear",
+        thumb: "assets/women-model-set.jpg"
       }
     ]
   },
@@ -1008,15 +1008,15 @@ const CREATOR_LOOKS = [
       },
       {
         id: "item-of2-3",
-        category: "Dress",
-        name: "After-Hours Black Ruched Slip Dress",
+        category: "Top",
+        name: "Mustard Cropped Fleece Hoodie & Jogger Set",
         brand: "Bonkers Corner",
         retailer: "Bonkers Corner",
         retailerClass: "badge-bonkers",
         retailerUrl: "https://www.bonkerscorner.com",
-        price: 999,
-        oldPrice: 1599,
-        discount: "38% OFF",
+        price: 1199,
+        oldPrice: 1899,
+        discount: "37% OFF",
         type: "Similar Style",
         pinTop: "72%",
         pinLeft: "50%"
@@ -1505,7 +1505,7 @@ const CATALOG_ITEMS = [
     thumb: "assets/look2.jpg"
   },
 
-  // WOMEN'S FASHION — Unique model photo for Varsity Night Out
+  // WOMEN'S FASHION — Unique model photos
   {
     id: "cat-women-1",
     department: "women",
@@ -1527,6 +1527,28 @@ const CATALOG_ITEMS = [
     sizeNote: "XS, S, M · High Rise",
     styleSection: "party-night",
     thumb: "assets/look3.jpg"
+  },
+  {
+    id: "cat-women-2",
+    department: "women",
+    secondaryDepartment: "",
+    categoryGroup: "Tops & Shirts",
+    productType: "Overcoats & Trenches",
+    name: "Powder-Blue Belted Overcoat & Pleated Midi Dress",
+    brand: "Zara",
+    retailer: "Zara",
+    retailerClass: "badge-zara",
+    retailerUrl: "https://www.zara.com/in",
+    price: 2299,
+    oldPrice: 3599,
+    discountPct: 36,
+    badge: "Editorial Pick",
+    rating: 4.7,
+    ratingCount: 28,
+    color: "Powder Blue",
+    sizeNote: "XS, S, M, L · Relaxed Coat",
+    styleSection: "modern-classy",
+    thumb: "assets/women-urban-coat.jpg"
   },
 
   // KID'S FASHION — Unique photos of kids wearing each trendy outfit
@@ -1663,6 +1685,44 @@ const CATALOG_ITEMS = [
     thumb: "assets/kids-tee-jeans.jpg"
   }
 ];
+
+function buildSpecificRetailerUrl(retailer, brand, name) {
+  const query = encodeURIComponent(`${brand || ""} ${name || ""}`.trim());
+  const slug = `${brand || ""} ${name || ""}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  switch (String(retailer || "").toLowerCase()) {
+    case "myntra":
+      return `https://www.myntra.com/${slug}`;
+    case "ajio":
+      return `https://www.ajio.com/search/?text=${query}`;
+    case "h&m":
+      return `https://www2.hm.com/en_in/search-results.html?q=${query}`;
+    case "zara":
+      return `https://www.zara.com/in/en/search?searchTerm=${query}`;
+    case "bonkers corner":
+      return `https://www.bonkerscorner.com/search?q=${query}`;
+    case "tata cliq luxury":
+      return `https://www.tatacliq.com/search/?searchCategory=all&text=${query}`;
+    default:
+      return `https://www.myntra.com/${slug}`;
+  }
+}
+
+for (const inf of INFLUENCERS) {
+  for (const item of inf.wardrobeItems || []) {
+    item.retailerUrl = buildSpecificRetailerUrl(item.retailer, item.brand, item.name);
+  }
+}
+for (const item of CATALOG_ITEMS) {
+  item.retailerUrl = buildSpecificRetailerUrl(item.retailer, item.brand, item.name);
+}
+for (const look of CREATOR_LOOKS) {
+  for (const item of look.items || []) {
+    item.retailerUrl = buildSpecificRetailerUrl(item.retailer, item.brand, item.name);
+  }
+}
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {

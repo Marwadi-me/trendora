@@ -2726,6 +2726,7 @@ a { color: inherit; }
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .catalog-shop-text-link:hover {

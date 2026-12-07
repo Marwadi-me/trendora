@@ -51,7 +51,8 @@ test("TRENDORA Full-Stack Auth, RBAC Authorization & Wardrobe Persistence", asyn
     const catRes = await fetch(`${baseUrl}/api/catalog/items?department=${dept}`);
     assert.equal(catRes.status, 200);
     const catJson = await catRes.json();
-    assert.ok(catJson.items.length >= 4, `Expected >=4 items for department ${dept}`);
+    const minCount = dept === "kids" ? 6 : 10;
+    assert.ok(catJson.items.length >= minCount, `Expected >=${minCount} items for department ${dept}`);
   }
 
   const poloRes = await fetch(
@@ -62,14 +63,18 @@ test("TRENDORA Full-Stack Auth, RBAC Authorization & Wardrobe Persistence", asyn
   assert.ok(poloJson.items.length >= 2);
   assert.ok(poloJson.items[0].price <= poloJson.items[1].price);
 
-  // 1c. Verify unique model photos (zero duplicates) & budget-friendly pricing across full catalog
+  // 1c. Verify unique model photos (zero duplicates), budget pricing, and specific retailer links
   const allCatRes = await fetch(`${baseUrl}/api/catalog/items`);
   assert.equal(allCatRes.status, 200);
   const allCatJson = await allCatRes.json();
-  assert.equal(allCatJson.items.length, 35);
+  assert.equal(allCatJson.items.length, 36);
   const thumbSet = new Set(allCatJson.items.map((i) => i.thumb));
   assert.equal(thumbSet.size, allCatJson.items.length, "Every item must have a unique image");
   assert.ok(allCatJson.items.every((i) => i.price <= 2500), "All items must be budget-friendly <= ₹2500");
+  assert.ok(
+    allCatJson.items.every((i) => typeof i.retailerUrl === "string" && i.retailerUrl.startsWith("https://") && i.retailerUrl.length > 22),
+    "Every item must have a specific retailer website URL"
+  );
 
   // 2. Unauthenticated access to protected routes must return 401
   const unauthMe = await fetch(`${baseUrl}/api/auth/me`);
