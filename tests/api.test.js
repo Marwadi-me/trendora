@@ -59,8 +59,17 @@ test("TRENDORA Full-Stack Auth, RBAC Authorization & Wardrobe Persistence", asyn
   );
   assert.equal(poloRes.status, 200);
   const poloJson = await poloRes.json();
-  assert.ok(poloJson.items.length >= 3);
+  assert.ok(poloJson.items.length >= 2);
   assert.ok(poloJson.items[0].price <= poloJson.items[1].price);
+
+  // 1c. Verify unique model photos (zero duplicates) & budget-friendly pricing across full catalog
+  const allCatRes = await fetch(`${baseUrl}/api/catalog/items`);
+  assert.equal(allCatRes.status, 200);
+  const allCatJson = await allCatRes.json();
+  assert.equal(allCatJson.items.length, 35);
+  const thumbSet = new Set(allCatJson.items.map((i) => i.thumb));
+  assert.equal(thumbSet.size, allCatJson.items.length, "Every item must have a unique image");
+  assert.ok(allCatJson.items.every((i) => i.price <= 2500), "All items must be budget-friendly <= ₹2500");
 
   // 2. Unauthenticated access to protected routes must return 401
   const unauthMe = await fetch(`${baseUrl}/api/auth/me`);

@@ -290,7 +290,7 @@
     const dropCards = [
       {
         title: "WOMEN'S FASHION",
-        sub: "Blazers, Dresses & Denim",
+        sub: "Blazers, Dresses & Co-ords",
         tag: "Women",
         thumb: "assets/look-modern-classy-2.jpg",
         dept: "women",
@@ -299,47 +299,47 @@
       },
       {
         title: "MEN'S FASHION",
-        sub: "T-Shirts, Polos & Tailoring",
+        sub: "Tees, Polos & Korean Fits",
         tag: "Men",
-        thumb: "assets/prod-men-polo-navy.svg",
+        thumb: "assets/men-polo-navy.jpg",
         dept: "men",
         cat: "",
         type: ""
       },
       {
         title: "KID'S WEAR",
-        sub: "Boys, Girls & Footwear",
+        sub: "Hoodies, Dresses & Co-ords",
         tag: "Kids",
-        thumb: "assets/dept-kids-fashion.svg",
+        thumb: "assets/kids-girl-coord.jpg",
         dept: "kids",
         cat: "",
         type: ""
       },
       {
         title: "MEN'S TEES & POLOS",
-        sub: "Casual Wear · Up to 56% Off",
+        sub: "Trendy Fits · Under ₹1,199",
         tag: "Trending",
-        thumb: "assets/prod-men-tee-black.svg",
+        thumb: "assets/men-oversized-graphic-tee.jpg",
         dept: "men",
         cat: "Tops",
         type: ""
       },
       {
         title: "WOMEN'S ETHNIC & CHIC",
-        sub: "Kurtis, Dresses & Indo-Fusion",
+        sub: "Chanderi Kurtis & Dresses",
         tag: "Curated",
-        thumb: "assets/prod-women-kurta.svg",
+        thumb: "assets/women-kurti-2.jpg",
         dept: "women",
         cat: "Indian & Indo-Fusion",
         type: ""
       },
       {
-        title: "KIDS FOOTWEAR & CO-ORDS",
-        sub: "Play-Ready Boys & Girls",
+        title: "KIDS STREET & FESTIVE",
+        sub: "Pocket-Friendly Kids Fits",
         tag: "New Drop",
-        thumb: "assets/prod-kids-sneakers.svg",
+        thumb: "assets/kids-boy-hoodie.jpg",
         dept: "kids",
-        cat: "Kids Footwear",
+        cat: "Boys Clothing",
         type: ""
       }
     ];
@@ -760,6 +760,9 @@
                 .map(
                   (item) => `
           <article class="bought-item-card">
+            <div class="bought-item-media">
+              <img src="${esc(item.thumb)}" alt="${esc(item.name)}" loading="lazy">
+            </div>
             <div class="bought-item-top">
               <span class="purchase-status-badge">✓ ${esc(item.status)}</span>
               <span class="bought-date-text">${esc(item.boughtDate)}</span>
@@ -1243,10 +1246,10 @@
   // 8. SHOP CATALOG (MEN, WOMEN, KIDS, ACCESSORIES)
   // ==========================================
   const PRICE_RANGES = [
-    { id: "under-1500", label: "Under ₹1,500", min: 0, max: 1499 },
-    { id: "1500-3500", label: "₹1,500 – ₹3,500", min: 1500, max: 3500 },
-    { id: "3500-7500", label: "₹3,500 – ₹7,500", min: 3501, max: 7500 },
-    { id: "above-7500", label: "Above ₹7,500", min: 7501, max: Infinity }
+    { id: "under-999", label: "Under ₹999", min: 0, max: 999 },
+    { id: "1000-1499", label: "₹1,000 – ₹1,499", min: 1000, max: 1499 },
+    { id: "1500-1999", label: "₹1,500 – ₹1,999", min: 1500, max: 1999 },
+    { id: "2000-plus", label: "₹2,000 & Above", min: 2000, max: Infinity }
   ];
 
   function matchesPriceRange(price, rangeId) {

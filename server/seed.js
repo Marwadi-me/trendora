@@ -37,34 +37,51 @@ function seedCatalogItems(db) {
   }
 }
 
-function backfillWardrobeTaxonomy(db) {
-  const updateStmt = db.prepare(`
+function syncExistingSeedCatalog(db) {
+  db.exec("DELETE FROM catalog_items;");
+  seedCatalogItems(db);
+
+  const upsertWardrobe = db.prepare(`
     UPDATE wardrobe_items
-    SET department = ?, secondary_department = ?, category_group = ?, product_type = ?
-    WHERE id = ? AND (category_group = '' OR department = 'accessories' OR secondary_department = 'accessories')
+    SET name = ?, brand = ?, category = ?, department = ?, secondary_department = ?, category_group = ?, product_type = ?,
+        retailer = ?, retailer_class = ?, retailer_url = ?, price = ?, old_price = ?, size_note = ?, creator_note = ?, style_section = ?, thumb = ?
+    WHERE id = ?
   `);
+  const validIds = new Set();
   for (const inf of INFLUENCERS) {
     for (const item of inf.wardrobeItems || []) {
-      if (item.categoryGroup) {
-        updateStmt.run(
-          item.department || "women",
-          item.secondaryDepartment || "",
-          item.categoryGroup || "",
-          item.productType || "",
-          item.id
-        );
-      }
+      validIds.add(item.id);
+      upsertWardrobe.run(
+        item.name,
+        item.brand,
+        item.category,
+        item.department || "women",
+        item.secondaryDepartment || "",
+        item.categoryGroup || "",
+        item.productType || "",
+        item.retailer,
+        item.retailerClass || "",
+        item.retailerUrl || "https://www.myntra.com",
+        item.price,
+        item.oldPrice || item.price,
+        item.sizeNote || "Standard Fit",
+        item.creatorNote || "",
+        item.styleSection || inf.aestheticTag,
+        item.thumb || inf.coverLook,
+        item.id
+      );
     }
   }
-  db.prepare("DELETE FROM catalog_items WHERE department = 'accessories'").run();
-  db.prepare("UPDATE catalog_items SET secondary_department = '' WHERE secondary_department = 'accessories'").run();
+  const placeholders = [...validIds].map(() => "?").join(",");
+  if (placeholders) {
+    db.prepare(`DELETE FROM wardrobe_items WHERE id LIKE 'inf-%' AND id NOT IN (${placeholders})`).run(...validIds);
+  }
 }
 
 function seedDatabase(db) {
   const existingUsers = db.prepare("SELECT COUNT(*) AS cnt FROM users").get();
   if (existingUsers.cnt > 0) {
-    seedCatalogItems(db);
-    backfillWardrobeTaxonomy(db);
+    syncExistingSeedCatalog(db);
     return;
   }
 
@@ -272,9 +289,9 @@ function seedDatabase(db) {
     insertSaved.run(
       "user-yash",
       "item-mc1-1",
-      "Tailored Charcoal Wool Single-Breasted Blazer",
-      "Massimo Dutti",
-      8990,
+      "Structured Charcoal Single-Breasted Blazer",
+      "Snitch",
+      1999,
       "AJIO",
       "badge-ajio",
       "https://www.ajio.com",
@@ -283,9 +300,9 @@ function seedDatabase(db) {
     insertSaved.run(
       "user-yash",
       "item-101",
-      "Urban Pulse Graphic Tee (Charcoal)",
+      "Urban Pulse Heavyweight Graphic Tee (Charcoal)",
       "Bonkers Corner",
-      899,
+      599,
       "Bonkers Corner",
       "badge-bonkers",
       "https://www.bonkerscorner.com",

@@ -1450,6 +1450,20 @@ a { color: inherit; }
 
 .bought-item-card:hover { border-color: var(--ink); transform: translateY(-2px); }
 
+.bought-item-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8f7f5;
+}
+
+.bought-item-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
 .bought-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
 .purchase-status-badge {
